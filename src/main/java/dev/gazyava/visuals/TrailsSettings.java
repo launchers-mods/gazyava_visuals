@@ -50,13 +50,19 @@ public final class TrailsSettings {
  public static int count(){return NAMES.length;}
  public static String displayName(){return NAMES[style()];}
  public static void cycle(){PREFS.putInt("style",(style()+1)%NAMES.length);}
- public static long interval(){return style()==20?450L:style()==15?75L:style()==16?90L:32L;}
+ public static long interval(){return style()==20?450L:style()==24?20L:style()==15?75L:style()==16?90L:32L;}
  public static void spawn(Minecraft mc,double x,double y,double z,double dx,double dy,double dz){
   int mode=style();
   ParticleOptions particle=PARTICLES[mode];
   double backX=-dx*.45, backY=Math.max(-.02,Math.min(.02,-dy*.15)), backZ=-dz*.45;
   if(mode==20){
    spawnGazyavaText(mc,x,y,z);
+  } else if(mode==24){
+   // Dense red dust points between the previous and current player positions form a continuous-looking ribbon.
+   for(int i=0;i<=6;i++){
+    double t=i/6.0;
+    mc.level.addParticle(particle,x-dx*t,y+.035,z-dz*t,0,.002,0);
+   }
   } else if(mode==13||mode==17){
    for(int i=0;i<2;i++){double side=i==0?-.12:.12;mc.level.addParticle(particle,x+side,y+.12,z+side,backX,backY,backZ);}
   } else if(mode==14||mode==18){
