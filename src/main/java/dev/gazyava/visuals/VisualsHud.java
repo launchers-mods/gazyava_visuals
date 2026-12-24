@@ -14,12 +14,14 @@ public final class VisualsHud {
  private static String dragged="";
  private static double lastMouseX,lastMouseY;
  private static boolean wasDown=false;
+ private static final long[] clickTimes=new long[32]; private static int clickIndex=0; private static boolean lastLeft=false,lastRight=false;
  private VisualsHud(){}
  public static void register(){
   HudRenderCallback.EVENT.register((graphics,delta)->render(Minecraft.getInstance(),graphics));
  }
  public static void tick(Minecraft mc){
   if(mc.player==null||mc.getWindow()==null)return;
+  long current=System.currentTimeMillis(); long windowNow=GLFW.glfwGetCurrentContext(); boolean left=GLFW.glfwGetMouseButton(windowNow,GLFW.GLFW_MOUSE_BUTTON_LEFT)==GLFW.GLFW_PRESS; boolean right=GLFW.glfwGetMouseButton(windowNow,GLFW.GLFW_MOUSE_BUTTON_RIGHT)==GLFW.GLFW_PRESS; if((left&&!lastLeft)||(right&&!lastRight))clickTimes[clickIndex++%clickTimes.length]=current; lastLeft=left;lastRight=right;
   boolean chat=mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen;
   long handle=GLFW.glfwGetCurrentContext();
   boolean down=GLFW.glfwGetMouseButton(handle,GLFW.GLFW_MOUSE_BUTTON_LEFT)==GLFW.GLFW_PRESS;
@@ -68,6 +70,13 @@ public final class VisualsHud {
   if(ModuleManager.isEnabled("HUDEffects"))for(var effect:mc.player.getActiveEffects()){
    drawLine(g,mc,effect.getEffect().value().getDisplayName().getString()+" "+(effect.getAmplifier()+1)+"  "+effect.getDuration()/20+"s",x,y);y+=14;
   }
+  if(ModuleManager.isEnabled("HUDKeyStrokes")||ModuleManager.isEnabled("Keystrokes")){drawKeystrokes(mc,g,x,y);y+=36;}
+  if(ModuleManager.isEnabled("HUDKeyBinds")){for(String module:new String[]{"FullBright","HUDIsland","HUDArmor","HUDCoordinates","HUDEffects","FPSCounter"})if(ModuleManager.isEnabled(module)&&BindManager.get(module)!=0){drawLine(g,mc,module+" ["+BindManager.keyName(BindManager.get(module))+"]",x,y);y+=14;}}
+  if(ModuleManager.isEnabled("CPSCounter")){int cps=0;for(long t:clickTimes)if(current-t<1000)cps++;drawLine(g,mc,"CPS  "+cps,x,y);y+=14;}
+  if(ModuleManager.isEnabled("HUDInventory")){drawInventory(mc,g,x,y);y+=24;}
+  if(ModuleManager.isEnabled("HUDTarget") && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity target){drawLine(g,mc,target.getName().getString()+"  "+String.format("%.1f HP",target.getHealth()),x,y);y+=14;}
+  if(ModuleManager.isEnabled("Weather")){drawLine(g,mc,mc.level.isRaining()?"Weather  Rain":"Weather  Clear",x,y);y+=14;}
+  if(ModuleManager.isEnabled("HUDCooldowns")){ItemStack held=mc.player.getMainHandItem();if(!held.isEmpty()){float cooldown=mc.player.getCooldowns().getCooldownPercent(held.getItem(),1.0F);drawLine(g,mc,"Cooldown  "+(int)(cooldown*100)+"%",x,y);y+=14;}}
   if(ModuleManager.isEnabled("HUDTotems")){
    int count=0;for(ItemStack stack:mc.player.getInventory().getNonEquipmentItems())if(stack.is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING))count+=stack.getCount();
    drawLine(g,mc,"Totems  "+count,x,y);
@@ -76,6 +85,8 @@ public final class VisualsHud {
    g.drawString(mc.font,"Перетаскивай HUD мышью · отпусти для фиксации",8,mc.getWindow().getGuiScaledHeight()-14,0xFFBFC6D8,false);
   }
  }
+ private static void drawKeystrokes(Minecraft mc,GuiGraphics g,int x,int y){long w=GLFW.glfwGetCurrentContext();int[] keys={GLFW.GLFW_KEY_W,GLFW.GLFW_KEY_A,GLFW.GLFW_KEY_S,GLFW.GLFW_KEY_D};String[] labels={"W","A","S","D"};for(int i=0;i<4;i++){int px=x+(i==0?18:(i==1?0:i==2?18:36)),py=y+(i==0?0:18);boolean down=GLFW.glfwGetKey(w,keys[i])==GLFW.GLFW_PRESS;g.fill(px,py,px+16,py+16,down?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,labels[i],px+8,py+4,0xFFFFFFFF);}}
+ private static void drawInventory(Minecraft mc,GuiGraphics g,int x,int y){g.fill(x-3,y-3,x+182,y+22,0xB90B1020);for(int i=0;i<9;i++){ItemStack s=mc.player.getInventory().getItem(i);int sx=x+i*20;if(!s.isEmpty()){g.renderItem(s,sx,y);g.renderItemDecorations(mc.font,s,sx,y);}}}
  private static void drawArmor(Minecraft mc,GuiGraphics g){
   int x=armorX,y=armorY<0?mc.getWindow().getGuiScaledHeight()+armorY:armorY,w=140,h=43;
   g.fill(x-2,y-2,x+w,y+h,0xB90B1020);g.fill(x-2,y-2,x,y+h,0xFF9B4DFF);
