@@ -18,7 +18,7 @@ public final class TrailsSettings {
   ParticleTypes.CRIT,ParticleTypes.CLOUD,ParticleTypes.NOTE,ParticleTypes.SNOWFLAKE,
   ParticleTypes.END_ROD,ParticleTypes.ENCHANT,ParticleTypes.PORTAL,ParticleTypes.CRIT,
   ParticleTypes.WITCH,ParticleTypes.SOUL_FIRE_FLAME,ParticleTypes.END_ROD,ParticleTypes.PORTAL,
-  ParticleTypes.HAPPY_VILLAGER,ParticleTypes.ENCHANT,ParticleTypes.NOTE,new PowerParticleOption(1)
+  ParticleTypes.HAPPY_VILLAGER,ParticleTypes.ENCHANT,ParticleTypes.NOTE,new PowerParticleOption(ParticleTypes.DRAGON_BREATH,1.0F)
  };
  private TrailsSettings(){}
  public static int style(){return Math.floorMod(PREFS.getInt("style",0),NAMES.length);}
