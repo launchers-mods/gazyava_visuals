@@ -31,8 +31,8 @@ public final class VisualsHud {
   if(ModuleManager.isEnabled("Trails")){
    double px=mc.player.getX(),py=mc.player.getY()+0.12,pz=mc.player.getZ();
    double dx=px-trailX,dy=py-trailY,dz=pz-trailZ;
-   if(trailPrimed && dx*dx+dy*dy+dz*dz>0.018 && current-trailAt>=35){
-    mc.level.addParticle(ParticleTypes.END_ROD,px,py,pz,0.0,0.015,0.0);
+   if(trailPrimed && dx*dx+dy*dy+dz*dz>0.006 && current-trailAt>=TrailsSettings.interval()){
+    TrailsSettings.spawn(mc,px,py,pz,dx,dy,dz);
     trailAt=current;
    }
    trailX=px;trailY=py;trailZ=pz;trailPrimed=true;
