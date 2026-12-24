@@ -46,7 +46,7 @@ public final class GazyavaScreen extends Screen {
     }
 
     private void add(String category, String name, String description, boolean enabled) {
-        features.add(new Feature(category, name, description, enabled));
+        ModuleManager.setEnabled(name, enabled);\n        features.add(new Feature(category, name, description, enabled));
     }
 
     @Override
@@ -94,7 +94,7 @@ public final class GazyavaScreen extends Screen {
             int col = i % 2;
             int row = i / 2 - scroll;
             if (row < 0 || row >= rowsVisible) continue;
-            Feature f = visible.get(i);
+            Feature f = visible.get(i);\n            f.enabled = ModuleManager.isEnabled(f.name);
             int x = contentX + col * (cardWidth + cardGap);
             int y = contentY + row * (cardHeight + rowGap);
             g.fill(x, y, x + cardWidth, y + cardHeight, CARD);
@@ -136,7 +136,7 @@ public final class GazyavaScreen extends Screen {
             if (row < 0 || row >= rowsVisible) continue;
             int x = contentX + col * (cardWidth + cardGap), y = contentY + row * (cardHeight + rowGap);
             if (mx >= x && mx <= x + cardWidth && my >= y && my <= y + cardHeight) {
-                visible.get(i).enabled = !visible.get(i).enabled;
+                visible.get(i).enabled = ModuleManager.toggle(visible.get(i).name);
                 return true;
             }
         }
