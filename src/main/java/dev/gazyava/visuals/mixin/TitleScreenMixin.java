@@ -3,6 +3,7 @@ package dev.gazyava.visuals.mixin;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.input.MouseButtonEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -19,5 +20,9 @@ public abstract class TitleScreenMixin {
         graphics.fill(left, 8, left + 224, 31, 0xE90B1020);
         graphics.fill(left, 8, left + 3, 31, 0xFF9B4DFF);
         graphics.drawCenteredString(mc.font, "GAZYAVA VISUALS  |  MINECRAFT 1.21.11", center, 16, 0xFFFFFFFF);
+        int buttonLeft = mc.getWindow().getGuiScaledWidth() - 126;
+        graphics.fill(buttonLeft - 1, 7, buttonLeft + 117, 32, 0xAA9B4DFF);
+        graphics.fill(buttonLeft, 8, buttonLeft + 116, 31, 0xE90B1020);
+        graphics.drawCenteredString(mc.font, "VISUALS  [RSHIFT]", buttonLeft + 58, 16, 0xFFFFFFFF);
     }
 }
