@@ -2,6 +2,7 @@ package dev.gazyava.visuals;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.PowerParticleOption;
 import java.util.prefs.Preferences;
 
 public final class TrailsSettings {
@@ -17,7 +18,7 @@ public final class TrailsSettings {
   ParticleTypes.CRIT,ParticleTypes.CLOUD,ParticleTypes.NOTE,ParticleTypes.SNOWFLAKE,
   ParticleTypes.END_ROD,ParticleTypes.ENCHANT,ParticleTypes.PORTAL,ParticleTypes.CRIT,
   ParticleTypes.WITCH,ParticleTypes.SOUL_FIRE_FLAME,ParticleTypes.END_ROD,ParticleTypes.PORTAL,
-  ParticleTypes.HAPPY_VILLAGER,ParticleTypes.ENCHANT,ParticleTypes.NOTE,ParticleTypes.DRAGON_BREATH
+  ParticleTypes.HAPPY_VILLAGER,ParticleTypes.ENCHANT,ParticleTypes.NOTE,new PowerParticleOption(1)
  };
  private TrailsSettings(){}
  public static int style(){return Math.floorMod(PREFS.getInt("style",0),NAMES.length);}
