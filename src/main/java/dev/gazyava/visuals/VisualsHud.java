@@ -5,11 +5,15 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.core.particles.ParticleTypes;
 import org.lwjgl.glfw.GLFW;
 import java.util.prefs.Preferences;
 
 public final class VisualsHud {
  private static long joinedAt=System.currentTimeMillis();
+ private static double trailX,trailY,trailZ;
+ private static long trailAt;
+ private static boolean trailPrimed;
  private static final Preferences POS=Preferences.userRoot().node("gazyava_visuals/hud_positions");
  private static int islandX=POS.getInt("islandX",-1),islandY=POS.getInt("islandY",-1),armorX=POS.getInt("armorX",10),armorY=POS.getInt("armorY",-58),infoX=POS.getInt("infoX",10),infoY=POS.getInt("infoY",10);
  private static boolean dragging=false;
@@ -23,7 +27,17 @@ public final class VisualsHud {
  }
  public static void tick(Minecraft mc){
   if(mc.player==null||mc.getWindow()==null)return;
-  long current=System.currentTimeMillis(); long windowNow=GLFW.glfwGetCurrentContext(); boolean left=GLFW.glfwGetMouseButton(windowNow,GLFW.GLFW_MOUSE_BUTTON_LEFT)==GLFW.GLFW_PRESS; boolean right=GLFW.glfwGetMouseButton(windowNow,GLFW.GLFW_MOUSE_BUTTON_RIGHT)==GLFW.GLFW_PRESS; if((left&&!lastLeft)||(right&&!lastRight))clickTimes[clickIndex++%clickTimes.length]=current; lastLeft=left;lastRight=right;
+  long current=System.currentTimeMillis();
+  if(ModuleManager.isEnabled("Trails")){
+   double px=mc.player.getX(),py=mc.player.getY()+0.12,pz=mc.player.getZ();
+   double dx=px-trailX,dy=py-trailY,dz=pz-trailZ;
+   if(trailPrimed && dx*dx+dy*dy+dz*dz>0.018 && current-trailAt>=35){
+    mc.level.addParticle(ParticleTypes.END_ROD,px,py,pz,0.0,0.015,0.0);
+    trailAt=current;
+   }
+   trailX=px;trailY=py;trailZ=pz;trailPrimed=true;
+  }else{trailPrimed=false;}
+  long windowNow=GLFW.glfwGetCurrentContext(); boolean left=GLFW.glfwGetMouseButton(windowNow,GLFW.GLFW_MOUSE_BUTTON_LEFT)==GLFW.GLFW_PRESS; boolean right=GLFW.glfwGetMouseButton(windowNow,GLFW.GLFW_MOUSE_BUTTON_RIGHT)==GLFW.GLFW_PRESS; if((left&&!lastLeft)||(right&&!lastRight))clickTimes[clickIndex++%clickTimes.length]=current; lastLeft=left;lastRight=right;
   boolean chat=mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen;
   long handle=GLFW.glfwGetCurrentContext();
   boolean down=GLFW.glfwGetMouseButton(handle,GLFW.GLFW_MOUSE_BUTTON_LEFT)==GLFW.GLFW_PRESS;
@@ -73,7 +87,7 @@ public final class VisualsHud {
    drawLine(g,mc,effect.getEffect().value().getDisplayName().getString()+" "+(effect.getAmplifier()+1)+"  "+effect.getDuration()/20+"s",x,y);y+=14;
   }
   if(ModuleManager.isEnabled("HUDKeyStrokes")||ModuleManager.isEnabled("Keystrokes")){drawKeystrokes(mc,g,x,y);y+=56;}
-  if(ModuleManager.isEnabled("HUDKeyBinds")){for(String module:new String[]{"FullBright","HUDIsland","HUDArmor","HUDCoordinates","HUDEffects","FPSCounter","HUDKeyStrokes","HUDInventory","HUDTarget","HUDTotems","HUDCooldowns","CPSCounter","Weather"})if(ModuleManager.isEnabled(module)&&BindManager.get(module)!=0){drawLine(g,mc,module+" ["+BindManager.keyName(BindManager.get(module))+"]",x,y);y+=14;}}
+  if(ModuleManager.isEnabled("HUDKeyBinds")){for(String module:new String[]{"FullBright","HUDIsland","HUDArmor","HUDCoordinates","HUDEffects","FPSCounter","HUDKeyStrokes","HUDInventory","HUDTarget","HUDTotems","HUDCooldowns","CPSCounter","Weather","Trails"})if(ModuleManager.isEnabled(module)&&BindManager.get(module)!=0){drawLine(g,mc,module+" ["+BindManager.keyName(BindManager.get(module))+"]",x,y);y+=14;}}
   if(ModuleManager.isEnabled("CPSCounter")){int cps=0;for(long t:clickTimes)if(System.currentTimeMillis()-t<1000)cps++;drawLine(g,mc,"CPS  "+cps,x,y);y+=14;}
   if(ModuleManager.isEnabled("HUDInventory")){drawInventory(mc,g,x,y);y+=82;}
   if(ModuleManager.isEnabled("HUDTarget") && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity target){drawLine(g,mc,target.getName().getString()+"  "+String.format("%.1f HP  ·  %d ARM",target.getHealth(),target.getArmorValue()),x,y);y+=14;}
