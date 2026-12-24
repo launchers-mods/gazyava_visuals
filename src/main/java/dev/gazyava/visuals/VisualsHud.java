@@ -6,10 +6,12 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import org.lwjgl.glfw.GLFW;
+import java.util.prefs.Preferences;
 
 public final class VisualsHud {
  private static long joinedAt=System.currentTimeMillis();
- private static int islandX=-1,islandY=-1,armorX=10,armorY=-58,infoX=10,infoY=10;
+ private static final Preferences POS=Preferences.userRoot().node("gazyava_visuals/hud_positions");
+ private static int islandX=POS.getInt("islandX",-1),islandY=POS.getInt("islandY",-1),armorX=POS.getInt("armorX",10),armorY=POS.getInt("armorY",-58),infoX=POS.getInt("infoX",10),infoY=POS.getInt("infoY",10);
  private static boolean dragging=false;
  private static String dragged="";
  private static double lastMouseX,lastMouseY;
@@ -43,7 +45,7 @@ public final class VisualsHud {
     case "info"->{infoX+=dx;infoY+=dy;}
    }
   }
-  if(!down)dragging=false;
+  if(!down && dragging){POS.putInt("islandX",islandX);POS.putInt("islandY",islandY);POS.putInt("armorX",armorX);POS.putInt("armorY",armorY);POS.putInt("infoX",infoX);POS.putInt("infoY",infoY);dragging=false;}
   int sw=mc.getWindow().getGuiScaledWidth(),sh=mc.getWindow().getGuiScaledHeight();
   if(islandX>=0)islandX=clamp(islandX,0,Math.max(0,sw-138)); if(islandY>=0)islandY=clamp(islandY,0,Math.max(0,sh-43));
   armorX=clamp(armorX,0,Math.max(0,sw-140)); if(armorY>=0)armorY=clamp(armorY,0,Math.max(0,sh-43));
@@ -107,5 +109,5 @@ public final class VisualsHud {
   g.drawString(mc.font,"FPS "+mc.getFps()+"  ·  "+(mc.getCurrentServer()!=null?"Online":"Singleplayer"),left+8,top+19,0xFFB7C0D4,false);
   int bx=left+8,by=top+34,bw=w-16;g.fill(bx,by,bx+bw,by+2,0xFF30394B);g.fill(bx,by,bx+(int)(bw*(.4+.6*wave)),by+2,accent);
  }
- private static void drawLine(GuiGraphics g,Minecraft mc,String text,int x,int y){int w=mc.font.width(text);g.fill(x-4,y-3,x+w+5,y+11,HudStyleSettings.argb(168));g.fill(x-4,y-3,x-2,y+11,HudStyleSettings.argb(255));g.drawString(mc.font,text,x,y,0xFFF4F6FF,false);}
+ private static void drawLine(GuiGraphics g,Minecraft mc,String text,int x,int y){float scale=HudStyleSettings.scale()/100.0F;g.pose().pushPose();g.pose().translate(x,y,0);g.pose().scale(scale,scale,1.0F);int w=mc.font.width(text);g.fill(-4,-3,w+5,11,HudStyleSettings.argb(168));g.fill(-4,-3,-2,11,HudStyleSettings.argb(255));g.drawString(mc.font,text,0,0,0xFFF4F6FF,false);g.pose().popPose();}
 }
