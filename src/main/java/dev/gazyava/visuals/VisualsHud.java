@@ -80,28 +80,28 @@ public final class VisualsHud {
   if(mc.player==null||mc.level==null||mc.options.hideGui)return;
   int x=infoX,y=infoY;
   if(ModuleManager.isEnabled("HUDIsland"))drawIsland(mc,g);
-  if(ModuleManager.isEnabled("HUDCoordinates")){drawLine(g,mc,String.format("XYZ  %.1f / %.1f / %.1f",mc.player.getX(),mc.player.getY(),mc.player.getZ()),x,y);y+=14;}
-  if(ModuleManager.isEnabled("FPSCounter")){drawLine(g,mc,"FPS  "+mc.getFps(),x,y);y+=14;}
+  if(ModuleManager.isEnabled("HUDCoordinates")){drawLine(g,mc,"HUDCoordinates",String.format("XYZ  %.1f / %.1f / %.1f",mc.player.getX(),mc.player.getY(),mc.player.getZ()),x,y);y+=14;}
+  if(ModuleManager.isEnabled("FPSCounter")){drawLine(g,mc,"FPSCounter","FPS  "+mc.getFps(),x,y);y+=14;}
   if(ModuleManager.isEnabled("HUDArmor"))drawArmor(mc,g);
   if(ModuleManager.isEnabled("HUDEffects"))for(var effect:mc.player.getActiveEffects()){
-   drawLine(g,mc,effect.getEffect().value().getDisplayName().getString()+" "+(effect.getAmplifier()+1)+"  "+effect.getDuration()/20+"s",x,y);y+=14;
+   drawLine(g,mc,"HUDEffects",effect.getEffect().value().getDisplayName().getString()+" "+(effect.getAmplifier()+1)+"  "+effect.getDuration()/20+"s",x,y);y+=14;
   }
   if(ModuleManager.isEnabled("HUDKeyStrokes")||ModuleManager.isEnabled("Keystrokes")){drawKeystrokes(mc,g,x,y);y+=56;}
-  if(ModuleManager.isEnabled("HUDKeyBinds")){for(String module:new String[]{"FullBright","HUDIsland","HUDArmor","HUDCoordinates","HUDEffects","FPSCounter","HUDKeyStrokes","HUDInventory","HUDTarget","HUDTotems","HUDCooldowns","CPSCounter","Weather","Trails"})if(ModuleManager.isEnabled(module)&&BindManager.get(module)!=0){drawLine(g,mc,module+" ["+BindManager.keyName(BindManager.get(module))+"]",x,y);y+=14;}}
-  if(ModuleManager.isEnabled("CPSCounter")){int cps=0;for(long t:clickTimes)if(System.currentTimeMillis()-t<1000)cps++;drawLine(g,mc,"CPS  "+cps,x,y);y+=14;}
+  if(ModuleManager.isEnabled("HUDKeyBinds")){for(String module:new String[]{"FullBright","HUDIsland","HUDArmor","HUDCoordinates","HUDEffects","FPSCounter","HUDKeyStrokes","HUDInventory","HUDTarget","HUDTotems","HUDCooldowns","CPSCounter","Weather","Trails"})if(ModuleManager.isEnabled(module)&&BindManager.get(module)!=0){drawLine(g,mc,"HUDKeyBinds",module+" ["+BindManager.keyName(BindManager.get(module))+"]",x,y);y+=14;}}
+  if(ModuleManager.isEnabled("CPSCounter")){int cps=0;for(long t:clickTimes)if(System.currentTimeMillis()-t<1000)cps++;drawLine(g,mc,"CPSCounter","CPS  "+cps,x,y);y+=14;}
   if(ModuleManager.isEnabled("HUDInventory")){drawInventory(mc,g,x,y);y+=82;}
-  if(ModuleManager.isEnabled("HUDTarget") && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity target){drawLine(g,mc,target.getName().getString()+"  "+String.format("%.1f HP  ·  %d ARM",target.getHealth(),target.getArmorValue()),x,y);y+=14;}
-  if(ModuleManager.isEnabled("Weather")){drawLine(g,mc,mc.level.isRaining()?"Weather  Rain":"Weather  Clear",x,y);y+=14;}
-  if(ModuleManager.isEnabled("HUDCooldowns")){ItemStack held=mc.player.getMainHandItem();if(!held.isEmpty()){float cooldown=mc.player.getCooldowns().getCooldownPercent(held,1.0F);drawLine(g,mc,"Cooldown  "+(int)(cooldown*100)+"%",x,y);y+=14;}}
+  if(ModuleManager.isEnabled("HUDTarget") && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity target){drawLine(g,mc,"HUDTarget",target.getName().getString()+"  "+String.format("%.1f HP  ·  %d ARM",target.getHealth(),target.getArmorValue()),x,y);y+=14;}
+  if(ModuleManager.isEnabled("Weather")){drawLine(g,mc,"Weather",mc.level.isRaining()?"Weather  Rain":"Weather  Clear",x,y);y+=14;}
+  if(ModuleManager.isEnabled("HUDCooldowns")){ItemStack held=mc.player.getMainHandItem();if(!held.isEmpty()){float cooldown=mc.player.getCooldowns().getCooldownPercent(held,1.0F);drawLine(g,mc,"HUDCooldowns","Cooldown  "+(int)(cooldown*100)+"%",x,y);y+=14;}}
   if(ModuleManager.isEnabled("HUDTotems")){
    int count=0;for(ItemStack stack:mc.player.getInventory().getNonEquipmentItems())if(stack.is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING))count+=stack.getCount();
-   drawLine(g,mc,"Totems  "+count,x,y);
+   drawLine(g,mc,"HUDTotems","Totems  "+count,x,y);
   }
   if(mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen){
    g.drawString(mc.font,"Перетаскивай HUD мышью · отпусти для фиксации",8,mc.getWindow().getGuiScaledHeight()-14,0xFFBFC6D8,false);
   }
  }
- private static void drawKeystrokes(Minecraft mc,GuiGraphics g,int x,int y){long w=GLFW.glfwGetCurrentContext();int[] keys={GLFW.GLFW_KEY_W,GLFW.GLFW_KEY_A,GLFW.GLFW_KEY_S,GLFW.GLFW_KEY_D};String[] labels={"W","A","S","D"};for(int i=0;i<4;i++){int px=x+(i==0?18:(i==1?0:i==2?18:36)),py=y+(i==0?0:18);boolean down=GLFW.glfwGetKey(w,keys[i])==GLFW.GLFW_PRESS;g.fill(px,py,px+16,py+16,down?HudStyleSettings.argb(255):0xCC151B2A);g.drawCenteredString(mc.font,labels[i],px+8,py+4,0xFFFFFFFF);}int by=y+38;boolean space=GLFW.glfwGetKey(w,GLFW.GLFW_KEY_SPACE)==GLFW.GLFW_PRESS;g.fill(x,by,x+54,by+13,space?HudStyleSettings.argb(255):0xCC151B2A);g.drawCenteredString(mc.font,"SPACE",x+27,by+3,0xFFFFFFFF);g.fill(x+60,by,x+96,by+13,lastLeft?HudStyleSettings.argb(255):0xCC151B2A);g.drawCenteredString(mc.font,"LMB",x+78,by+3,0xFFFFFFFF);g.fill(x+100,by,x+136,by+13,lastRight?HudStyleSettings.argb(255):0xCC151B2A);g.drawCenteredString(mc.font,"RMB",x+118,by+3,0xFFFFFFFF);}
+ private static void drawKeystrokes(Minecraft mc,GuiGraphics g,int x,int y){long w=GLFW.glfwGetCurrentContext();int[] keys={GLFW.GLFW_KEY_W,GLFW.GLFW_KEY_A,GLFW.GLFW_KEY_S,GLFW.GLFW_KEY_D};String[] labels={"W","A","S","D"};for(int i=0;i<4;i++){int px=x+(i==0?18:(i==1?0:i==2?18:36)),py=y+(i==0?0:18);boolean down=GLFW.glfwGetKey(w,keys[i])==GLFW.GLFW_PRESS;g.fill(px,py,px+16,py+16,down?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,labels[i],px+8,py+4,0xFFFFFFFF);}int by=y+38;boolean space=GLFW.glfwGetKey(w,GLFW.GLFW_KEY_SPACE)==GLFW.GLFW_PRESS;g.fill(x,by,x+54,by+13,space?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"SPACE",x+27,by+3,0xFFFFFFFF);g.fill(x+60,by,x+96,by+13,lastLeft?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"LMB",x+78,by+3,0xFFFFFFFF);g.fill(x+100,by,x+136,by+13,lastRight?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"RMB",x+118,by+3,0xFFFFFFFF);}
  private static void drawInventory(Minecraft mc,GuiGraphics g,int x,int y){g.fill(x-3,y-3,x+182,y+78,0xB90B1020);for(int row=0;row<4;row++)for(int col=0;col<9;col++){int index=row==3?col:9+row*9+col;ItemStack stack=mc.player.getInventory().getItem(index);int sx=x+col*20,sy=y+row*19;if(!stack.isEmpty()){g.renderItem(stack,sx,sy);g.renderItemDecorations(mc.font,stack,sx,sy);}}}
  private static void drawArmor(Minecraft mc,GuiGraphics g){
   int x=armorX,y=armorY<0?mc.getWindow().getGuiScaledHeight()+armorY:armorY,w=140,h=43;
@@ -123,5 +123,5 @@ public final class VisualsHud {
   g.drawString(mc.font,"FPS "+mc.getFps()+"  ·  "+(mc.getCurrentServer()!=null?"Online":"Singleplayer"),left+8,top+19,0xFFB7C0D4,false);
   int bx=left+8,by=top+34,bw=w-16;g.fill(bx,by,bx+bw,by+2,0xFF30394B);g.fill(bx,by,bx+(int)(bw*(.4+.6*wave)),by+2,accent);
  }
- private static void drawLine(GuiGraphics g,Minecraft mc,String text,int x,int y){float scale=HudStyleSettings.scale()/100.0F;g.pose().pushMatrix();g.pose().translate((float)x,(float)y);g.pose().scale(scale,scale);int w=mc.font.width(text);g.fill(-4,-3,w+5,11,HudStyleSettings.argb(168));g.fill(-4,-3,-2,11,HudStyleSettings.argb(255));g.drawString(mc.font,text,0,0,0xFFF4F6FF,false);g.pose().popMatrix();}
+ private static void drawLine(GuiGraphics g,Minecraft mc,String module,String text,int x,int y){float scale=HudStyleSettings.scale(module)/100.0F;int opacity=HudStyleSettings.opacity(module);g.pose().pushMatrix();g.pose().translate((float)x,(float)y);g.pose().scale(scale,scale);int w=mc.font.width(text);g.fill(-4,-3,w+5,11,(opacity*168/100<<24)|0x0B1020);g.fill(-4,-3,-2,11,(opacity*255/100<<24)|0x9B4DFF);g.drawString(mc.font,text,0,0,0xFFF4F6FF,false);g.pose().popMatrix();}
 }
