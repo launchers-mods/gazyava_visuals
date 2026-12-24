@@ -39,6 +39,7 @@ public final class GazyavaScreen extends Screen {
         add("Helper", "Keystrokes", "Отображение нажатых клавиш", false);
         add("Visuals", "FullBright", "Яркость: ПКМ уровень · СКМ бинд", false);
         add("Visuals", "Weather", "Отображение погоды", false);
+        add("Visuals", "Trails", "Частицы-след за движением игрока", false);
     }
 
     private void add(String category, String name, String description, boolean enabled) {
@@ -61,8 +62,8 @@ public final class GazyavaScreen extends Screen {
         g.fill(panelLeft, panelTop, panelLeft + panelWidth, panelTop + panelHeight, PANEL);
         g.fill(panelLeft, panelTop, panelLeft + 3, panelTop + panelHeight, glow);
 
-        g.drawString(font, "Gazyava Visuals", panelLeft + 16, panelTop + 10, 0xFFFFFFFF, false);
-        g.drawString(font, "v0.3.0  •  FABRIC 1.21.11", panelLeft + 16, panelTop + 23, MUTED, false);
+        g.drawString(font, "GAZYAVA VISUALS", panelLeft + 16, panelTop + 10, 0xFFFFFFFF, false);
+        g.drawString(font, "PURPLE NEON  •  MINECRAFT 1.21.11", panelLeft + 16, panelTop + 23, MUTED, false);
 
         int sideWidth = 126;
         g.fill(panelLeft + 7, panelTop + 39, panelLeft + sideWidth, panelTop + panelHeight - 8, 0x66252A3A);
