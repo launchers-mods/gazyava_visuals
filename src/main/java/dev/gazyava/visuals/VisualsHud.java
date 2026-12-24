@@ -38,7 +38,7 @@ public final class VisualsHud {
   if(dragging&&chat&&down&&wasDown){
    int dx=(int)(mx-lastMouseX),dy=(int)(my-lastMouseY);
    switch(dragged){
-    case "island"->{islandX+=dx;islandY+=dy;}
+    case "island"->{if(islandX==0)islandX=mc.getWindow().getGuiScaledWidth()-150;if(islandY==0)islandY=10;islandX+=dx;islandY+=dy;}
     case "armor"->{armorX+=dx;armorY+=dy;}
     case "info"->{infoX+=dx;infoY+=dy;}
    }
@@ -70,11 +70,11 @@ public final class VisualsHud {
   if(ModuleManager.isEnabled("HUDEffects"))for(var effect:mc.player.getActiveEffects()){
    drawLine(g,mc,effect.getEffect().value().getDisplayName().getString()+" "+(effect.getAmplifier()+1)+"  "+effect.getDuration()/20+"s",x,y);y+=14;
   }
-  if(ModuleManager.isEnabled("HUDKeyStrokes")||ModuleManager.isEnabled("Keystrokes")){drawKeystrokes(mc,g,x,y);y+=36;}
-  if(ModuleManager.isEnabled("HUDKeyBinds")){for(String module:new String[]{"FullBright","HUDIsland","HUDArmor","HUDCoordinates","HUDEffects","FPSCounter"})if(ModuleManager.isEnabled(module)&&BindManager.get(module)!=0){drawLine(g,mc,module+" ["+BindManager.keyName(BindManager.get(module))+"]",x,y);y+=14;}}
+  if(ModuleManager.isEnabled("HUDKeyStrokes")||ModuleManager.isEnabled("Keystrokes")){drawKeystrokes(mc,g,x,y);y+=56;}
+  if(ModuleManager.isEnabled("HUDKeyBinds")){for(String module:new String[]{"FullBright","HUDIsland","HUDArmor","HUDCoordinates","HUDEffects","FPSCounter","HUDKeyStrokes","HUDInventory","HUDTarget","HUDTotems","HUDCooldowns","CPSCounter","Weather"})if(ModuleManager.isEnabled(module)&&BindManager.get(module)!=0){drawLine(g,mc,module+" ["+BindManager.keyName(BindManager.get(module))+"]",x,y);y+=14;}}
   if(ModuleManager.isEnabled("CPSCounter")){int cps=0;for(long t:clickTimes)if(System.currentTimeMillis()-t<1000)cps++;drawLine(g,mc,"CPS  "+cps,x,y);y+=14;}
   if(ModuleManager.isEnabled("HUDInventory")){drawInventory(mc,g,x,y);y+=24;}
-  if(ModuleManager.isEnabled("HUDTarget") && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity target){drawLine(g,mc,target.getName().getString()+"  "+String.format("%.1f HP",target.getHealth()),x,y);y+=14;}
+  if(ModuleManager.isEnabled("HUDTarget") && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity target){drawLine(g,mc,target.getName().getString()+"  "+String.format("%.1f HP  ·  %d ARM",target.getHealth(),target.getArmorValue()),x,y);y+=14;}
   if(ModuleManager.isEnabled("Weather")){drawLine(g,mc,mc.level.isRaining()?"Weather  Rain":"Weather  Clear",x,y);y+=14;}
   if(ModuleManager.isEnabled("HUDCooldowns")){ItemStack held=mc.player.getMainHandItem();if(!held.isEmpty()){float cooldown=mc.player.getCooldowns().getCooldownPercent(held,1.0F);drawLine(g,mc,"Cooldown  "+(int)(cooldown*100)+"%",x,y);y+=14;}}
   if(ModuleManager.isEnabled("HUDTotems")){
@@ -85,7 +85,7 @@ public final class VisualsHud {
    g.drawString(mc.font,"Перетаскивай HUD мышью · отпусти для фиксации",8,mc.getWindow().getGuiScaledHeight()-14,0xFFBFC6D8,false);
   }
  }
- private static void drawKeystrokes(Minecraft mc,GuiGraphics g,int x,int y){long w=GLFW.glfwGetCurrentContext();int[] keys={GLFW.GLFW_KEY_W,GLFW.GLFW_KEY_A,GLFW.GLFW_KEY_S,GLFW.GLFW_KEY_D};String[] labels={"W","A","S","D"};for(int i=0;i<4;i++){int px=x+(i==0?18:(i==1?0:i==2?18:36)),py=y+(i==0?0:18);boolean down=GLFW.glfwGetKey(w,keys[i])==GLFW.GLFW_PRESS;g.fill(px,py,px+16,py+16,down?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,labels[i],px+8,py+4,0xFFFFFFFF);}}
+ private static void drawKeystrokes(Minecraft mc,GuiGraphics g,int x,int y){long w=GLFW.glfwGetCurrentContext();int[] keys={GLFW.GLFW_KEY_W,GLFW.GLFW_KEY_A,GLFW.GLFW_KEY_S,GLFW.GLFW_KEY_D};String[] labels={"W","A","S","D"};for(int i=0;i<4;i++){int px=x+(i==0?18:(i==1?0:i==2?18:36)),py=y+(i==0?0:18);boolean down=GLFW.glfwGetKey(w,keys[i])==GLFW.GLFW_PRESS;g.fill(px,py,px+16,py+16,down?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,labels[i],px+8,py+4,0xFFFFFFFF);}int by=y+38;boolean space=GLFW.glfwGetKey(w,GLFW.GLFW_KEY_SPACE)==GLFW.GLFW_PRESS;g.fill(x,by,x+54,by+13,space?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"SPACE",x+27,by+3,0xFFFFFFFF);g.fill(x+60,by,x+96,by+13,lastLeft?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"LMB",x+78,by+3,0xFFFFFFFF);g.fill(x+100,by,x+136,by+13,lastRight?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"RMB",x+118,by+3,0xFFFFFFFF);}
  private static void drawInventory(Minecraft mc,GuiGraphics g,int x,int y){g.fill(x-3,y-3,x+182,y+22,0xB90B1020);for(int i=0;i<9;i++){ItemStack s=mc.player.getInventory().getItem(i);int sx=x+i*20;if(!s.isEmpty()){g.renderItem(s,sx,y);g.renderItemDecorations(mc.font,s,sx,y);}}}
  private static void drawArmor(Minecraft mc,GuiGraphics g){
   int x=armorX,y=armorY<0?mc.getWindow().getGuiScaledHeight()+armorY:armorY,w=140,h=43;
