@@ -21,16 +21,42 @@ public final class TrailsSettings {
   ParticleTypes.HAPPY_VILLAGER,ParticleTypes.ENCHANT,ParticleTypes.NOTE,PowerParticleOption.create(ParticleTypes.DRAGON_BREATH,1.0F)
  };
  private TrailsSettings(){}
+ private static void spawnGazyavaText(Minecraft mc,double x,double y,double z){
+  String[] glyphs={
+   "01110/10000/10000/10111/10001/10001/01110",
+   "00100/01010/10001/11111/10001/10001/10001",
+   "11111/00001/00010/00100/01000/10000/11111",
+   "10001/10001/01010/00100/00100/00100/00100",
+   "00100/01010/10001/11111/10001/10001/10001",
+   "10001/10001/10001/10001/10001/01010/00100",
+   "00100/01010/10001/11111/10001/10001/10001"
+  };
+  double pixel=.045,letterGap=.012,totalWidth=7*5*pixel+6*letterGap;
+  double startX=x-totalWidth/2.0;
+  for(int letter=0;letter<glyphs.length;letter++){
+   String[] rows=glyphs[letter].split("/");
+   for(int row=0;row<7;row++)for(int col=0;col<5;col++){
+    if(rows[row].charAt(col)=='1'){
+     double px=startX+letter*(5*pixel+letterGap)+col*pixel;
+     double pz=z+(row-3)*pixel;
+     mc.level.addParticle(ParticleTypes.END_ROD,px,y+.035,pz,0,0.008,0);
+    }
+   }
+  }
+ }
+
  public static int style(){return Math.floorMod(PREFS.getInt("style",0),NAMES.length);}
  public static int count(){return NAMES.length;}
  public static String displayName(){return NAMES[style()];}
  public static void cycle(){PREFS.putInt("style",(style()+1)%NAMES.length);}
- public static long interval(){return style()==15?75L:style()==16?90L:32L;}
+ public static long interval(){return style()==20?450L:style()==15?75L:style()==16?90L:32L;}
  public static void spawn(Minecraft mc,double x,double y,double z,double dx,double dy,double dz){
   int mode=style();
   ParticleOptions particle=PARTICLES[mode];
   double backX=-dx*.45, backY=Math.max(-.02,Math.min(.02,-dy*.15)), backZ=-dz*.45;
-  if(mode==13||mode==17){
+  if(mode==20){
+   spawnGazyavaText(mc,x,y,z);
+  } else if(mode==13||mode==17){
    for(int i=0;i<2;i++){double side=i==0?-.12:.12;mc.level.addParticle(particle,x+side,y+.12,z+side,backX,backY,backZ);}
   } else if(mode==14||mode==18){
    double angle=(System.currentTimeMillis()%1200)/1200.0*Math.PI*2;
