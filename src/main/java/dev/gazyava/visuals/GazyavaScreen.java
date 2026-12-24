@@ -3,6 +3,7 @@ package dev.gazyava.visuals;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.Click;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -89,8 +90,11 @@ public final class GazyavaScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+    public boolean mouseClicked(Click click, boolean doubled) {
+        double mouseX = click.x();
+        double mouseY = click.y();
+        int button = click.button();
+        if (button != 0) return super.mouseClicked(click, doubled);
 
         String[] categories = {"Interface", "Visuals", "Helper", "Other"};
         for (int i = 0; i < categories.length; i++) {
