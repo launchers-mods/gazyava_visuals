@@ -5,7 +5,7 @@ import java.util.prefs.Preferences;
 public final class ModuleManager {
  private static final Map<String,Boolean> STATES=new ConcurrentHashMap<>();
  private static final Preferences PREFS=Preferences.userRoot().node("gazyava_visuals/modules");
- private static final String[] MODULES={"HUDArmor","HUDCooldowns","HUDCoordinates","HUDEffects","HUDInventory","HUDIsland","HUDKeyBinds","HUDKeyStrokes","HUDTarget","HUDTotems","FPSCounter","CPSCounter","Keystrokes","FullBright","Weather"};
+ private static final String[] MODULES={"HUDArmor","HUDCooldowns","HUDCoordinates","HUDEffects","HUDInventory","HUDIsland","HUDKeyBinds","HUDKeyStrokes","HUDTarget","HUDTotems","FPSCounter","CPSCounter","Keystrokes","FullBright","Weather","Trails"};
  private static final String[] DEFAULTS={"HUDArmor","HUDCoordinates","HUDEffects","HUDIsland","HUDKeyBinds","FPSCounter"};
  static {
   for(String module:MODULES){
