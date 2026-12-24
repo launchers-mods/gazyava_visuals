@@ -3,6 +3,7 @@ package dev.gazyava.visuals;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -107,6 +108,8 @@ public final class GazyavaScreen extends Screen {
             g.fill(x, y, x + cardWidth, y + cardHeight, CARD);
             g.drawString(font, f.name, x + 7, y + 7, 0xFFF3F4FA, false);
             g.drawString(font, f.description, x + 7, y + 22, MUTED, false);
+            String bindLabel = BindManager.isWaiting() && BindManager.waitingFor().equals(f.name) ? "Нажми клавишу..." : "BIND: " + BindManager.keyName(BindManager.get(f.name));
+            g.drawString(font, bindLabel, x + 7, y + 31, 0xFF858DA0, false);
             int sx = x + cardWidth - 21;
             g.fill(sx, y + 14, sx + 18, y + 25, f.enabled ? PURPLE : 0xFF626879);
             int knob = f.enabled ? sx + 10 : sx + 2;
@@ -122,6 +125,11 @@ public final class GazyavaScreen extends Screen {
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
         double mx = click.x(), my = click.y();
+        if (click.button() == 2) {
+            Feature selected = featureAt(mx, my);
+            if (selected != null) { BindManager.begin(selected.name); return true; }
+            return super.mouseClicked(click, doubled);
+        }
         if (click.button() != 0) return super.mouseClicked(click, doubled);
         for (int i = 0; i < CATEGORIES.length; i++) {
             int y = panelTop + 82 + i * 27;
@@ -148,6 +156,32 @@ public final class GazyavaScreen extends Screen {
             }
         }
         return super.mouseClicked(click, doubled);
+    }
+
+    private Feature featureAt(double mx, double my) {
+        int sideWidth = 126, contentX = panelLeft + sideWidth + 16, contentY = panelTop + 48;
+        int contentWidth = panelWidth - sideWidth - 26, cardGap = 5;
+        int cardWidth = (contentWidth - cardGap) / 2, cardHeight = 38, rowGap = 7;
+        int rowsVisible = Math.max(1, (panelTop + panelHeight - 30 - contentY) / (cardHeight + rowGap));
+        List<Feature> visible = features.stream().filter(f -> f.category.equals(selectedCategory)).toList();
+        for (int i = 0; i < visible.size(); i++) {
+            int col = i % 2, row = i / 2 - scroll;
+            if (row < 0 || row >= rowsVisible) continue;
+            int x = contentX + col * (cardWidth + cardGap), y = contentY + row * (cardHeight + rowGap);
+            if (mx >= x && mx <= x + cardWidth && my >= y && my <= y + cardHeight) return visible.get(i);
+        }
+        return null;
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        if (BindManager.isWaiting()) {
+            int key = event.key();
+            if (key == 256) BindManager.cancel();
+            else BindManager.set(BindManager.waitingFor(), key);
+            return true;
+        }
+        return super.keyPressed(event);
     }
 
     @Override
