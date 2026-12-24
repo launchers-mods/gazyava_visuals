@@ -123,5 +123,5 @@ public final class VisualsHud {
   g.drawString(mc.font,"FPS "+mc.getFps()+"  ·  "+(mc.getCurrentServer()!=null?"Online":"Singleplayer"),left+8,top+19,0xFFB7C0D4,false);
   int bx=left+8,by=top+34,bw=w-16;g.fill(bx,by,bx+bw,by+2,0xFF30394B);g.fill(bx,by,bx+(int)(bw*(.4+.6*wave)),by+2,accent);
  }
- private static void drawLine(GuiGraphics g,Minecraft mc,String text,int x,int y){float scale=HudStyleSettings.scale()/100.0F;g.pose().pushPose();g.pose().translate(x,y,0);g.pose().scale(scale,scale,1.0F);int w=mc.font.width(text);g.fill(-4,-3,w+5,11,HudStyleSettings.argb(168));g.fill(-4,-3,-2,11,HudStyleSettings.argb(255));g.drawString(mc.font,text,0,0,0xFFF4F6FF,false);g.pose().popPose();}
+ private static void drawLine(GuiGraphics g,Minecraft mc,String text,int x,int y){float scale=HudStyleSettings.scale()/100.0F;g.pose().pushMatrix();g.pose().translate((float)x,(float)y);g.pose().scale(scale,scale);int w=mc.font.width(text);g.fill(-4,-3,w+5,11,HudStyleSettings.argb(168));g.fill(-4,-3,-2,11,HudStyleSettings.argb(255));g.drawString(mc.font,text,0,0,0xFFF4F6FF,false);g.pose().popMatrix();}
 }
