@@ -23,15 +23,12 @@ public final class GazyavaScreen extends Screen {
 
     public GazyavaScreen() {
         super(Component.literal("Gazyava Visuals"));
-        add("Interface", "ChatTime", "Время сообщений в чате", false);
-        add("Interface", "GPSArrow", "Стрелка к координатам", false);
         add("Interface", "HUDArmor", "Прочность брони", false);
         add("Interface", "HUDCooldowns", "Кулдауны предметов", false);
         add("Interface", "HUDCoordinates", "Ваши координаты", true);
         add("Interface", "HUDEffects", "Активные эффекты", true);
-        add("Interface", "HUDFriends", "Друзья и их онлайн", false);
         add("Interface", "HUDInventory", "Инвентарь на экране", false);
-        add("Interface", "HUDIsland", "Остров, PvP, музыка, FPS", true);
+        add("Interface", "HUDIsland", "Панель Gazyava и FPS", true);
         add("Interface", "HUDKeyBinds", "Активные бинды", true);
         add("Interface", "HUDKeyStrokes", "WASD, пробел и мышь", false);
         add("Interface", "HUDTarget", "Здоровье и броня цели", false);
@@ -41,9 +38,6 @@ public final class GazyavaScreen extends Screen {
         add("Helper", "Keystrokes", "Отображение нажатых клавиш", false);
         add("Visuals", "FullBright", "Яркость: ПКМ уровень · СКМ бинд", false);
         add("Visuals", "Weather", "Отображение погоды", false);
-        add("Other", "SmoothButtons", "Плавные кнопки меню", true);
-        add("Other", "SmoothChat", "Плавный чат", true);
-        add("Other", "SmoothContainers", "Плавное открытие окон", true);
     }
 
     private void add(String category, String name, String description, boolean enabled) {
