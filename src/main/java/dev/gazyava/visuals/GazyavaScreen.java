@@ -14,7 +14,7 @@ public final class GazyavaScreen extends Screen {
     private static final int PANEL = 0xE9121520;
     private static final int CARD = 0xB8222735;
     private static final int MUTED = 0xFF9AA1B5;
-    private static final String[] CATEGORIES = {"Interface", "Helper", "Visuals", "Other"};
+    private static final String[] CATEGORIES = {"Interface", "Helper", "Visuals"};
 
     private final List<Feature> features = new ArrayList<>();
     private String selectedCategory = "Interface";
