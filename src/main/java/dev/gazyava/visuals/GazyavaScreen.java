@@ -39,7 +39,7 @@ public final class GazyavaScreen extends Screen {
         add("Helper", "FPSCounter", "Счётчик кадров", true);
         add("Helper", "CPSCounter", "Счётчик кликов", false);
         add("Helper", "Keystrokes", "Отображение нажатых клавиш", false);
-        add("Visuals", "FullBright", "Яркость в темноте", false);
+        add("Visuals", "FullBright", "Яркость: ПКМ уровень · СКМ бинд", false);
         add("Visuals", "Weather", "Отображение погоды", false);
         add("Other", "SmoothButtons", "Плавные кнопки меню", true);
         add("Other", "SmoothChat", "Плавный чат", true);
@@ -107,7 +107,7 @@ public final class GazyavaScreen extends Screen {
             int y = contentY + row * (cardHeight + rowGap);
             g.fill(x, y, x + cardWidth, y + cardHeight, CARD);
             g.drawString(font, f.name, x + 7, y + 7, 0xFFF3F4FA, false);
-            g.drawString(font, f.description, x + 7, y + 22, MUTED, false);
+            g.drawString(font, f.name.equals("FullBright") ? "Яркость " + FullBrightSettings.getIntensity() + "% · ПКМ" : f.description, x + 7, y + 22, MUTED, false);
             String bindLabel = BindManager.isWaiting() && BindManager.waitingFor().equals(f.name) ? "Нажми клавишу..." : "BIND: " + BindManager.keyName(BindManager.get(f.name));
             g.drawString(font, bindLabel, x + 7, y + 31, 0xFF858DA0, false);
             int sx = x + cardWidth - 21;
@@ -128,6 +128,11 @@ public final class GazyavaScreen extends Screen {
         if (click.button() == 2) {
             Feature selected = featureAt(mx, my);
             if (selected != null) { BindManager.begin(selected.name); return true; }
+            return super.mouseClicked(click, doubled);
+        }
+        if (click.button() == 1) {
+            Feature selected = featureAt(mx, my);
+            if (selected != null && selected.name.equals("FullBright")) { FullBrightSettings.cycle(); return true; }
             return super.mouseClicked(click, doubled);
         }
         if (click.button() != 0) return super.mouseClicked(click, doubled);
