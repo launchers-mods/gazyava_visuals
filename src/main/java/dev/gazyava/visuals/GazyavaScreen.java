@@ -19,7 +19,7 @@ public final class GazyavaScreen extends Screen {
     private final List<Feature> features = new ArrayList<>();
     private String selectedCategory = "Interface";
     private int panelLeft, panelTop, panelWidth, panelHeight;
-    private int scroll;
+    private int scroll;\n    private String settingsModule = null;
 
     public GazyavaScreen() {
         super(Component.literal("Gazyava Visuals"));
@@ -109,10 +109,20 @@ public final class GazyavaScreen extends Screen {
             int knob = f.enabled ? sx + 10 : sx + 2;
             g.fill(knob, y + 15, knob + 7, y + 24, 0xFFFFFFFF);
         }
+        if (settingsModule != null) {
+            int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 126;
+            g.fill(bx, by, bx + 216, by + 112, 0xF20B1020);
+            g.fill(bx, by, bx + 216, by + 2, HudStyleSettings.argb(255));
+            g.drawString(font, "НАСТРОЙКИ · " + settingsModule, bx + 10, by + 10, 0xFFFFFFFF, false);
+            g.drawString(font, "Масштаб: " + HudStyleSettings.scale() + "%   [-] [+]", bx + 10, by + 31, 0xFFE5E8F2, false);
+            g.drawString(font, "Прозрачность: " + HudStyleSettings.opacity() + "%   [-] [+]", bx + 10, by + 49, 0xFFE5E8F2, false);
+            g.drawString(font, "Цвет: сменить палитру", bx + 10, by + 67, 0xFFE5E8F2, false);
+            g.drawString(font, "ЛКМ по строке — изменить · ПКМ — закрыть", bx + 10, by + 89, MUTED, false);
+        }
         if (maxScroll > 0) {
             g.drawString(font, "Колесо мыши — прокрутка", contentX, panelTop + panelHeight - 19, MUTED, false);
         } else {
-            g.drawString(font, "СКМ по модулю — назначить бинд  ·  Right Shift — закрыть", panelLeft + 12, panelTop + panelHeight - 19, MUTED, false);
+            g.drawString(font, "ПКМ — настройки модуля · СКМ — бинд · Right Shift — закрыть", panelLeft + 12, panelTop + panelHeight - 19, MUTED, false);
         }
     }
 
@@ -125,11 +135,18 @@ public final class GazyavaScreen extends Screen {
             return super.mouseClicked(click, doubled);
         }
         if (click.button() == 1) {
+            if (settingsModule != null) { settingsModule = null; return true; }
             Feature selected = featureAt(mx, my);
-            if (selected != null && selected.name.equals("FullBright")) { FullBrightSettings.cycle(); return true; }
+            if (selected != null) { settingsModule = selected.name; if (selected.name.equals("FullBright")) FullBrightSettings.cycle(); return true; }
             return super.mouseClicked(click, doubled);
         }
         if (click.button() != 0) return super.mouseClicked(click, doubled);
+        if (settingsModule != null) {
+            int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 126;
+            if (mx >= bx && mx <= bx + 216 && my >= by + 24 && my <= by + 44) { if (mx < bx + 108) HudStyleSettings.changeScale(-5); else HudStyleSettings.changeScale(5); return true; }
+            if (mx >= bx && mx <= bx + 216 && my >= by + 44 && my <= by + 62) { if (mx < bx + 108) HudStyleSettings.changeOpacity(-5); else HudStyleSettings.changeOpacity(5); return true; }
+            if (mx >= bx && mx <= bx + 216 && my >= by + 62 && my <= by + 84) { HudStyleSettings.cycleColor(); return true; }
+        }
         for (int i = 0; i < CATEGORIES.length; i++) {
             int y = panelTop + 82 + i * 27;
             if (mx >= panelLeft + 10 && mx <= panelLeft + 100 && my >= y - 4 && my <= y + 15) {
@@ -180,6 +197,7 @@ public final class GazyavaScreen extends Screen {
             else BindManager.set(BindManager.waitingFor(), key);
             return true;
         }
+        if (event.key() == 256 && settingsModule != null) { settingsModule = null; return true; }
         return super.keyPressed(event);
     }
 
