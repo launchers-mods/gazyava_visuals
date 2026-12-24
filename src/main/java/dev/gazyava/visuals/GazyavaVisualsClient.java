@@ -28,7 +28,7 @@ public final class GazyavaVisualsClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             VisualsHud.tick(client);
             if (client.player != null && client.getWindow() != null && client.screen == null) {
-                long window = client.getWindow().getWindow();
+                long window = GLFW.glfwGetCurrentContext();
                 for (String module : MODULES) {
                     int key = BindManager.get(module);
                     if (key == 0) continue;
