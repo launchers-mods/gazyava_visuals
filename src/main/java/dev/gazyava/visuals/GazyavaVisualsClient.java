@@ -11,7 +11,7 @@ import java.util.Set;
 
 public final class GazyavaVisualsClient implements ClientModInitializer {
     private static KeyMapping openMenu;
-    private static final String[] MODULES = {"ChatTime","GPSArrow","HUDArmor","HUDCooldowns","HUDCoordinates","HUDEffects","HUDFriends","HUDInventory","HUDIsland","HUDKeyBinds","HUDKeyStrokes","HUDTarget","HUDTotems","FPSCounter","CPSCounter","Keystrokes","FullBright","Weather","SmoothButtons","SmoothChat","SmoothContainers"};
+    private static final String[] MODULES = {"HUDArmor","HUDCooldowns","HUDCoordinates","HUDEffects","HUDInventory","HUDIsland","HUDKeyBinds","HUDKeyStrokes","HUDTarget","HUDTotems","FPSCounter","CPSCounter","Keystrokes","FullBright","Weather"};
     private static final Set<String> heldBinds = new HashSet<>();
 
     @Override
