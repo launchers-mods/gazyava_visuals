@@ -26,7 +26,8 @@ public final class TrailsSettings {
  public static long interval(){return style()==0?450L:20L;}
  private static ParticleOptions selectedParticle(){
   float[] c=COLORS[colorIndex()];
-  return new DustParticleOptions(c[0],c[1],c[2],1.0F);
+  int rgb=((int)(c[0]*255.0F)<<16)|((int)(c[1]*255.0F)<<8)|(int)(c[2]*255.0F);
+  return new DustParticleOptions(rgb,1.0F);
  }
  private static void spawnGazyavaText(Minecraft mc,double x,double y,double z){
   String[] glyphs={
