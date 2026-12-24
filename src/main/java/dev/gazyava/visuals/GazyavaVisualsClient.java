@@ -40,14 +40,14 @@ public final class GazyavaVisualsClient implements ClientModInitializer {
             boolean fullBright = ModuleManager.isEnabled("FullBright");
             if (fullBright && !fullBrightWasEnabled) {
                 previousGamma = client.options.gamma().get();
-                client.options.gamma().set(1.0);
+                client.options.gamma().set(1000.0);
                 fullBrightWasEnabled = true;
             } else if (!fullBright && fullBrightWasEnabled) {
                 client.options.gamma().set(previousGamma);
                 fullBrightWasEnabled = false;
             }
-            if (fullBright && client.options.gamma().get() < 1.0) {
-                client.options.gamma().set(1.0);
+            if (fullBright && client.options.gamma().get() < 1000.0) {
+                client.options.gamma().set(1000.0);
             }
             while (openMenu.consumeClick()) {
                 if (client.screen == null) client.setScreen(new GazyavaScreen());
