@@ -31,8 +31,9 @@ public final class VisualsHud {
   if(chat && down && !wasDown){
    dragged=hit(mx,my,mc);
    dragging=!dragged.isEmpty();
+   lastMouseX=mx; lastMouseY=my;
   }
-  if(dragging&&chat&&down){
+  if(dragging&&chat&&down&&wasDown){
    int dx=(int)(mx-lastMouseX),dy=(int)(my-lastMouseY);
    switch(dragged){
     case "island"->{islandX+=dx;islandY+=dy;}
@@ -41,12 +42,17 @@ public final class VisualsHud {
    }
   }
   if(!down)dragging=false;
+  int sw=mc.getWindow().getGuiScaledWidth(),sh=mc.getWindow().getGuiScaledHeight();
+  islandX=clamp(islandX,0,Math.max(0,sw-138)); islandY=clamp(islandY,0,Math.max(0,sh-43));
+  armorX=clamp(armorX,0,Math.max(0,sw-140)); if(armorY>=0)armorY=clamp(armorY,0,Math.max(0,sh-43));
+  infoX=clamp(infoX,0,Math.max(0,sw-220)); infoY=clamp(infoY,0,Math.max(0,sh-60));
   lastMouseX=mx;lastMouseY=my;wasDown=down;
  }
+ private static int clamp(int v,int min,int max){return Math.max(min,Math.min(max,v));}
  private static String hit(double mx,double my,Minecraft mc){
   int w=mc.getWindow().getGuiScaledWidth(),h=mc.getWindow().getGuiScaledHeight();
-  int ix=islandX==0?w-178+islandX:islandX,iy=islandY==0?12:islandY;
-  if(ModuleManager.isEnabled("HUDIsland")&&mx>=ix&&mx<=ix+166&&my>=iy&&my<=iy+42)return "island";
+  int ix=islandX==0?w-150:islandX,iy=islandY==0?10:islandY;
+  if(ModuleManager.isEnabled("HUDIsland")&&mx>=ix&&mx<=ix+138&&my>=iy&&my<=iy+43)return "island";
   int ax=armorX,ay=armorY<0?h+armorY:armorY;
   if(ModuleManager.isEnabled("HUDArmor")&&mx>=ax&&mx<=ax+140&&my>=ay&&my<=ay+44)return "armor";
   if(mx>=infoX&&mx<=infoX+220&&my>=infoY&&my<=infoY+60)return "info";
