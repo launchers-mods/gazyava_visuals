@@ -19,7 +19,8 @@ public final class GazyavaScreen extends Screen {
     private final List<Feature> features = new ArrayList<>();
     private String selectedCategory = "Interface";
     private int panelLeft, panelTop, panelWidth, panelHeight;
-    private int scroll;\n    private String settingsModule = null;
+    private int scroll;
+    private String settingsModule = null;
 
     public GazyavaScreen() {
         super(Component.literal("Gazyava Visuals"));
