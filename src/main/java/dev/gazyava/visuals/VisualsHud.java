@@ -72,11 +72,11 @@ public final class VisualsHud {
   }
   if(ModuleManager.isEnabled("HUDKeyStrokes")||ModuleManager.isEnabled("Keystrokes")){drawKeystrokes(mc,g,x,y);y+=36;}
   if(ModuleManager.isEnabled("HUDKeyBinds")){for(String module:new String[]{"FullBright","HUDIsland","HUDArmor","HUDCoordinates","HUDEffects","FPSCounter"})if(ModuleManager.isEnabled(module)&&BindManager.get(module)!=0){drawLine(g,mc,module+" ["+BindManager.keyName(BindManager.get(module))+"]",x,y);y+=14;}}
-  if(ModuleManager.isEnabled("CPSCounter")){int cps=0;for(long t:clickTimes)if(current-t<1000)cps++;drawLine(g,mc,"CPS  "+cps,x,y);y+=14;}
+  if(ModuleManager.isEnabled("CPSCounter")){int cps=0;for(long t:clickTimes)if(System.currentTimeMillis()-t<1000)cps++;drawLine(g,mc,"CPS  "+cps,x,y);y+=14;}
   if(ModuleManager.isEnabled("HUDInventory")){drawInventory(mc,g,x,y);y+=24;}
   if(ModuleManager.isEnabled("HUDTarget") && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity target){drawLine(g,mc,target.getName().getString()+"  "+String.format("%.1f HP",target.getHealth()),x,y);y+=14;}
   if(ModuleManager.isEnabled("Weather")){drawLine(g,mc,mc.level.isRaining()?"Weather  Rain":"Weather  Clear",x,y);y+=14;}
-  if(ModuleManager.isEnabled("HUDCooldowns")){ItemStack held=mc.player.getMainHandItem();if(!held.isEmpty()){float cooldown=mc.player.getCooldowns().getCooldownPercent(held.getItem(),1.0F);drawLine(g,mc,"Cooldown  "+(int)(cooldown*100)+"%",x,y);y+=14;}}
+  if(ModuleManager.isEnabled("HUDCooldowns")){ItemStack held=mc.player.getMainHandItem();if(!held.isEmpty()){float cooldown=mc.player.getCooldowns().getCooldownPercent(held,1.0F);drawLine(g,mc,"Cooldown  "+(int)(cooldown*100)+"%",x,y);y+=14;}}
   if(ModuleManager.isEnabled("HUDTotems")){
    int count=0;for(ItemStack stack:mc.player.getInventory().getNonEquipmentItems())if(stack.is(net.minecraft.world.item.Items.TOTEM_OF_UNDYING))count+=stack.getCount();
    drawLine(g,mc,"Totems  "+count,x,y);
