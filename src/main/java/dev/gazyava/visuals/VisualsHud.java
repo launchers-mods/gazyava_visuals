@@ -9,7 +9,7 @@ import org.lwjgl.glfw.GLFW;
 
 public final class VisualsHud {
  private static long joinedAt=System.currentTimeMillis();
- private static int islandX=0,islandY=0,armorX=10,armorY=-58,infoX=10,infoY=10;
+ private static int islandX=-1,islandY=-1,armorX=10,armorY=-58,infoX=10,infoY=10;
  private static boolean dragging=false;
  private static String dragged="";
  private static double lastMouseX,lastMouseY;
@@ -38,14 +38,14 @@ public final class VisualsHud {
   if(dragging&&chat&&down&&wasDown){
    int dx=(int)(mx-lastMouseX),dy=(int)(my-lastMouseY);
    switch(dragged){
-    case "island"->{if(islandX==0)islandX=mc.getWindow().getGuiScaledWidth()-150;if(islandY==0)islandY=10;islandX+=dx;islandY+=dy;}
+    case "island"->{if(islandX<0)islandX=mc.getWindow().getGuiScaledWidth()-150;if(islandY<0)islandY=10;islandX+=dx;islandY+=dy;}
     case "armor"->{armorX+=dx;armorY+=dy;}
     case "info"->{infoX+=dx;infoY+=dy;}
    }
   }
   if(!down)dragging=false;
   int sw=mc.getWindow().getGuiScaledWidth(),sh=mc.getWindow().getGuiScaledHeight();
-  islandX=clamp(islandX,0,Math.max(0,sw-138)); islandY=clamp(islandY,0,Math.max(0,sh-43));
+  if(islandX>=0)islandX=clamp(islandX,0,Math.max(0,sw-138)); if(islandY>=0)islandY=clamp(islandY,0,Math.max(0,sh-43));
   armorX=clamp(armorX,0,Math.max(0,sw-140)); if(armorY>=0)armorY=clamp(armorY,0,Math.max(0,sh-43));
   infoX=clamp(infoX,0,Math.max(0,sw-220)); infoY=clamp(infoY,0,Math.max(0,sh-60));
   lastMouseX=mx;lastMouseY=my;wasDown=down;
@@ -53,7 +53,7 @@ public final class VisualsHud {
  private static int clamp(int v,int min,int max){return Math.max(min,Math.min(max,v));}
  private static String hit(double mx,double my,Minecraft mc){
   int w=mc.getWindow().getGuiScaledWidth(),h=mc.getWindow().getGuiScaledHeight();
-  int ix=islandX==0?w-150:islandX,iy=islandY==0?10:islandY;
+  int ix=islandX<0?w-150:islandX,iy=islandY<0?10:islandY;
   if(ModuleManager.isEnabled("HUDIsland")&&mx>=ix&&mx<=ix+138&&my>=iy&&my<=iy+43)return "island";
   int ax=armorX,ay=armorY<0?h+armorY:armorY;
   if(ModuleManager.isEnabled("HUDArmor")&&mx>=ax&&mx<=ax+140&&my>=ay&&my<=ay+44)return "armor";
@@ -101,7 +101,7 @@ public final class VisualsHud {
  private static void drawIsland(Minecraft mc,GuiGraphics g){
   long now=System.currentTimeMillis();float wave=(float)(.5+.5*Math.sin(now/650.0));
   int accent=0xFF000000|((int)(135+45*wave)<<16)|((int)(65+35*wave)<<8)|245;
-  int left=islandX==0?mc.getWindow().getGuiScaledWidth()-150:islandX,top=islandY==0?10:islandY,w=138,h=43;
+  int left=islandX<0?mc.getWindow().getGuiScaledWidth()-150:islandX,top=islandY<0?10:islandY,w=138,h=43;
   g.fill(left-1,top-1,left+w+1,top+h+1,0x553D8BFF);g.fill(left,top,left+w,top+h,0xD90C1220);g.fill(left,top,left+3,top+h,accent);
   g.drawString(mc.font,"Gazyava",left+8,top+5,0xFFFFFFFF,false);
   g.drawString(mc.font,"FPS "+mc.getFps()+"  ·  "+(mc.getCurrentServer()!=null?"Online":"Singleplayer"),left+8,top+19,0xFFB7C0D4,false);
