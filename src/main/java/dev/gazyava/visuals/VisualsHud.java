@@ -21,7 +21,7 @@ public final class VisualsHud {
  public static void tick(Minecraft mc){
   if(mc.player==null||mc.getWindow()==null)return;
   boolean chat=mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen;
-  long handle=mc.getWindow().getWindow();
+  long handle=GLFW.glfwGetCurrentContext();
   boolean down=GLFW.glfwGetMouseButton(handle,GLFW.GLFW_MOUSE_BUTTON_LEFT)==GLFW.GLFW_PRESS;
   double sx=mc.getWindow().getGuiScaledWidth()/(double)mc.getWindow().getWidth();
   double sy=mc.getWindow().getGuiScaledHeight()/(double)mc.getWindow().getHeight();
