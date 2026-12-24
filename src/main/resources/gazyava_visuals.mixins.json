@@ -3,6 +3,11 @@
   "minVersion": "0.8",
   "package": "dev.gazyava.visuals.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["LightTextureMixin"],
-  "injectors": { "defaultRequire": 1 }
+  "client": [
+    "LightTextureMixin",
+    "TitleScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }
