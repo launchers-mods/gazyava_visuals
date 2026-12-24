@@ -78,6 +78,7 @@ public final class VisualsHud {
   return "";
  }
  private static void render(Minecraft mc,GuiGraphics g){
+  drawBrand(g,mc);
   if(mc.player==null||mc.level==null||mc.options.hideGui)return;
   int x=infoX,y=infoY;
   if(ModuleManager.isEnabled("HUDIsland"))drawScaled(mc,g,"HUDIsland",()->drawIsland(mc,g));
@@ -102,6 +103,7 @@ public final class VisualsHud {
    g.drawString(mc.font,"Перетаскивай HUD мышью · отпусти для фиксации",8,mc.getWindow().getGuiScaledHeight()-14,0xFFBFC6D8,false);
   }
  }
+ private static void drawBrand(GuiGraphics g,Minecraft mc){int cx=mc.getWindow().getGuiScaledWidth()/2;int x=cx-94,y=8;g.fill(x-1,y-1,x+189,y+23,0xAA9B4DFF);g.fill(x,y,x+188,y+22,0xE90B1020);g.fill(x,y,x+2,y+22,0xFF9B4DFF);g.drawCenteredString(mc.font,"GAZYAVA VISUALS  ·  1.21.11",cx,y+7,0xFFFFFFFF);}
  private static void drawKeystrokes(Minecraft mc,GuiGraphics g,int x,int y){long w=GLFW.glfwGetCurrentContext();int[] keys={GLFW.GLFW_KEY_W,GLFW.GLFW_KEY_A,GLFW.GLFW_KEY_S,GLFW.GLFW_KEY_D};String[] labels={"W","A","S","D"};for(int i=0;i<4;i++){int px=x+(i==0?18:(i==1?0:i==2?18:36)),py=y+(i==0?0:18);boolean down=GLFW.glfwGetKey(w,keys[i])==GLFW.GLFW_PRESS;g.fill(px,py,px+16,py+16,down?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,labels[i],px+8,py+4,0xFFFFFFFF);}int by=y+38;boolean space=GLFW.glfwGetKey(w,GLFW.GLFW_KEY_SPACE)==GLFW.GLFW_PRESS;g.fill(x,by,x+54,by+13,space?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"SPACE",x+27,by+3,0xFFFFFFFF);g.fill(x+60,by,x+96,by+13,lastLeft?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"LMB",x+78,by+3,0xFFFFFFFF);g.fill(x+100,by,x+136,by+13,lastRight?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"RMB",x+118,by+3,0xFFFFFFFF);}
  private static void drawInventory(Minecraft mc,GuiGraphics g,int x,int y){g.fill(x-3,y-3,x+182,y+78,0xB90B1020);for(int row=0;row<4;row++)for(int col=0;col<9;col++){int index=row==3?col:9+row*9+col;ItemStack stack=mc.player.getInventory().getItem(index);int sx=x+col*20,sy=y+row*19;if(!stack.isEmpty()){g.renderItem(stack,sx,sy);g.renderItemDecorations(mc.font,stack,sx,sy);}}}
  private static void drawArmor(Minecraft mc,GuiGraphics g){
