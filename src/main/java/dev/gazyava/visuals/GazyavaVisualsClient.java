@@ -22,6 +22,7 @@ public final class GazyavaVisualsClient implements ClientModInitializer {
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            VisualsHud.tick(client);
             boolean fullBright = ModuleManager.isEnabled("FullBright");
             if (fullBright && !fullBrightWasEnabled) {
                 previousGamma = client.options.gamma().get();
