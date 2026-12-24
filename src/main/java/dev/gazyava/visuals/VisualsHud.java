@@ -87,10 +87,10 @@ public final class VisualsHud {
   if(ModuleManager.isEnabled("HUDEffects"))for(var effect:mc.player.getActiveEffects()){
    drawLine(g,mc,"HUDEffects",effect.getEffect().value().getDisplayName().getString()+" "+(effect.getAmplifier()+1)+"  "+effect.getDuration()/20+"s",x,y);y+=14;
   }
-  if(ModuleManager.isEnabled("HUDKeyStrokes")||ModuleManager.isEnabled("Keystrokes")){drawScaled(mc,g,ModuleManager.isEnabled("HUDKeyStrokes")?"HUDKeyStrokes":"Keystrokes",()->drawKeystrokes(mc,g,x,y));y+=56;}
+  if(ModuleManager.isEnabled("HUDKeyStrokes")||ModuleManager.isEnabled("Keystrokes")){int drawX=x,drawY=y;drawScaled(mc,g,ModuleManager.isEnabled("HUDKeyStrokes")?"HUDKeyStrokes":"Keystrokes",()->drawKeystrokes(mc,g,drawX,drawY));y+=56;}
   if(ModuleManager.isEnabled("HUDKeyBinds")){for(String module:new String[]{"FullBright","HUDIsland","HUDArmor","HUDCoordinates","HUDEffects","FPSCounter","HUDKeyStrokes","HUDInventory","HUDTarget","HUDTotems","HUDCooldowns","CPSCounter","Weather","Trails"})if(ModuleManager.isEnabled(module)&&BindManager.get(module)!=0){drawLine(g,mc,"HUDKeyBinds",module+" ["+BindManager.keyName(BindManager.get(module))+"]",x,y);y+=14;}}
   if(ModuleManager.isEnabled("CPSCounter")){int cps=0;for(long t:clickTimes)if(System.currentTimeMillis()-t<1000)cps++;drawLine(g,mc,"CPSCounter","CPS  "+cps,x,y);y+=14;}
-  if(ModuleManager.isEnabled("HUDInventory")){drawScaled(mc,g,"HUDInventory",()->drawInventory(mc,g,x,y));y+=82;}
+  if(ModuleManager.isEnabled("HUDInventory")){int drawX=x,drawY=y;drawScaled(mc,g,"HUDInventory",()->drawInventory(mc,g,drawX,drawY));y+=82;}
   if(ModuleManager.isEnabled("HUDTarget") && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity target){drawLine(g,mc,"HUDTarget",target.getName().getString()+"  "+String.format("%.1f HP  ·  %d ARM",target.getHealth(),target.getArmorValue()),x,y);y+=14;}
   if(ModuleManager.isEnabled("Weather")){drawLine(g,mc,"Weather",mc.level.isRaining()?"Weather  Rain":"Weather  Clear",x,y);y+=14;}
   if(ModuleManager.isEnabled("HUDCooldowns")){ItemStack held=mc.player.getMainHandItem();if(!held.isEmpty()){float cooldown=mc.player.getCooldowns().getCooldownPercent(held,1.0F);drawLine(g,mc,"HUDCooldowns","Cooldown  "+(int)(cooldown*100)+"%",x,y);y+=14;}}
