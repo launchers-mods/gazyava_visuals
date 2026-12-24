@@ -118,7 +118,7 @@ public final class GazyavaScreen extends Screen {
         if (maxScroll > 0) {
             g.drawString(font, "Колесо мыши — прокрутка", contentX, panelTop + panelHeight - 19, MUTED, false);
         } else {
-            g.drawString(font, "Right Shift  •  Закрыть", panelLeft + 12, panelTop + panelHeight - 19, MUTED, false);
+            g.drawString(font, "СКМ по модулю — назначить бинд  ·  Right Shift — закрыть", panelLeft + 12, panelTop + panelHeight - 19, MUTED, false);
         }
     }
 
@@ -143,7 +143,7 @@ public final class GazyavaScreen extends Screen {
         int contentX = panelLeft + sideWidth + 16;
         int contentY = panelTop + 48;
         int contentWidth = panelWidth - sideWidth - 26;
-        int cardGap = 7, cardWidth = (contentWidth - cardGap) / 2, cardHeight = 38, rowGap = 7;
+        int cardGap = 5, cardWidth = (contentWidth - cardGap) / 2, cardHeight = 38, rowGap = 7;
         List<Feature> visible = features.stream().filter(f -> f.category.equals(selectedCategory)).toList();
         int rowsVisible = Math.max(1, (panelTop + panelHeight - 30 - contentY) / (cardHeight + rowGap));
         for (int i = 0; i < visible.size(); i++) {
