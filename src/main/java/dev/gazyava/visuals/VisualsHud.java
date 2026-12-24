@@ -11,6 +11,9 @@ import java.util.prefs.Preferences;
 
 public final class VisualsHud {
  private static long joinedAt=System.currentTimeMillis();
+ private static long startupAt;
+ private static boolean startupStarted=false;
+ private static boolean startupFinished=false;
  private static double trailX,trailY,trailZ;
  private static long trailAt;
  private static boolean trailPrimed;
@@ -27,6 +30,7 @@ public final class VisualsHud {
  }
  public static void tick(Minecraft mc){
   if(mc.player==null||mc.getWindow()==null)return;
+  if(!startupStarted){startupAt=System.currentTimeMillis();startupStarted=true;}
   long current=System.currentTimeMillis();
   if(ModuleManager.isEnabled("Trails")){
    double px=mc.player.getX(),py=mc.player.getY()+0.12,pz=mc.player.getZ();
@@ -78,7 +82,8 @@ public final class VisualsHud {
   return "";
  }
  private static void render(Minecraft mc,GuiGraphics g){
-  if(mc.player==null||mc.level==null||mc.options.hideGui)return;
+  if(mc.player==null||mc.level==null)return;
+  if(!mc.options.hideGui){
   int x=infoX,y=infoY;
   if(ModuleManager.isEnabled("HUDIsland"))drawScaled(mc,g,"HUDIsland",()->drawIsland(mc,g));
   if(ModuleManager.isEnabled("HUDCoordinates")){drawLine(g,mc,"HUDCoordinates",String.format("XYZ  %.1f / %.1f / %.1f",mc.player.getX(),mc.player.getY(),mc.player.getZ()),x,y);y+=14;}
@@ -113,6 +118,30 @@ public final class VisualsHud {
   if(mc.screen instanceof net.minecraft.client.gui.screens.ChatScreen){
    g.drawString(mc.font,"Перетаскивай HUD мышью · отпусти для фиксации",8,mc.getWindow().getGuiScaledHeight()-14,0xFFBFC6D8,false);
   }
+  }
+  drawStartup(mc,g);
+ }
+ private static void drawStartup(Minecraft mc,GuiGraphics g){
+  if(!startupStarted||startupFinished)return;
+  long elapsed=System.currentTimeMillis()-startupAt;
+  final long duration=3200L;
+  if(elapsed>=duration){startupFinished=true;return;}
+  float t=elapsed/(float)duration;
+  float fade=Math.min(1.0F,Math.min(elapsed/420.0F,(duration-elapsed)/650.0F));
+  fade=Math.max(0.0F,fade);
+  int alpha=(int)(fade*220);
+  int textAlpha=(int)(fade*255);
+  int sw=mc.getWindow().getGuiScaledWidth(),sh=mc.getWindow().getGuiScaledHeight();
+  int panelW=Math.min(330,sw-32),panelH=92;
+  int left=(sw-panelW)/2,top=(int)(sh/2.0-panelH/2.0+(1.0F-fade)*18.0F);
+  g.fill(0,0,sw,sh,(int)(fade*65)<<24);
+  g.fill(left-2,top-2,left+panelW+2,top+panelH+2,(alpha/4<<24)|0x6A2AB5);
+  g.fill(left,top,left+panelW,top+panelH,(alpha<<24)|0x0B1020);
+  g.fill(left,top,left+panelW,top+2,(textAlpha<<24)|0x9B4DFF);
+  g.fill(left,top+panelH-2,left+(int)(panelW*Math.min(1.0F,elapsed/2400.0F)),top+panelH,(textAlpha<<24)|0xB66CFF);
+  g.drawCenteredString(mc.font,"G A Z Y A V A",sw/2,top+23,(textAlpha<<24)|0xFFFFFF);
+  g.drawCenteredString(mc.font,"V I S U A L S   ·   CLIENT LOADED",sw/2,top+43,(textAlpha<<24)|0xCDB4F2);
+  g.drawCenteredString(mc.font,"WELCOME BACK",sw/2,top+64,(textAlpha<<24)|0x9B8EAE);
  }
  private static void drawKeystrokes(Minecraft mc,GuiGraphics g,int x,int y){long w=GLFW.glfwGetCurrentContext();int[] keys={GLFW.GLFW_KEY_W,GLFW.GLFW_KEY_A,GLFW.GLFW_KEY_S,GLFW.GLFW_KEY_D};String[] labels={"W","A","S","D"};for(int i=0;i<4;i++){int px=x+(i==0?18:(i==1?0:i==2?18:36)),py=y+(i==0?0:18);boolean down=GLFW.glfwGetKey(w,keys[i])==GLFW.GLFW_PRESS;g.fill(px,py,px+16,py+16,down?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,labels[i],px+8,py+4,0xFFFFFFFF);}int by=y+38;boolean space=GLFW.glfwGetKey(w,GLFW.GLFW_KEY_SPACE)==GLFW.GLFW_PRESS;g.fill(x,by,x+54,by+13,space?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"SPACE",x+27,by+3,0xFFFFFFFF);g.fill(x+60,by,x+96,by+13,lastLeft?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"LMB",x+78,by+3,0xFFFFFFFF);g.fill(x+100,by,x+136,by+13,lastRight?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"RMB",x+118,by+3,0xFFFFFFFF);}
  private static void drawInventory(Minecraft mc,GuiGraphics g,int x,int y){g.fill(x-3,y-3,x+182,y+78,0xB90B1020);for(int row=0;row<4;row++)for(int col=0;col<9;col++){int index=row==3?col:9+row*9+col;ItemStack stack=mc.player.getInventory().getItem(index);int sx=x+col*20,sy=y+row*19;if(!stack.isEmpty()){g.renderItem(stack,sx,sy);g.renderItemDecorations(mc.font,stack,sx,sy);}}}
