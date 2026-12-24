@@ -132,7 +132,7 @@ public final class GazyavaScreen extends Screen {
                 g.drawString(font, "TRAILS STYLE", bx + 10, by + 9, 0xFFFFFFFF, false);
                 g.drawString(font, TrailsSettings.displayName(), bx + 10, by + 30, 0xFFB88BFF, false);
                 g.drawString(font, "ЛКМ: следующий стиль", bx + 10, by + 51, 0xFFE5E8F2, false);
-                g.drawString(font, "ПКМ: закрыть  ·  12 вариантов", bx + 10, by + 72, MUTED, false);
+                g.drawString(font, "ПКМ: закрыть  ·  24 стиля", bx + 10, by + 72, MUTED, false);
                 g.drawString(font, "Частицы появляются при движении", bx + 10, by + 86, MUTED, false);
             } else {
             int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 105;
