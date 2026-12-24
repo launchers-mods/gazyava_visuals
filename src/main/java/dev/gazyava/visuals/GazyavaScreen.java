@@ -132,12 +132,11 @@ public final class GazyavaScreen extends Screen {
                 int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 120;
                 g.fill(bx, by, bx + 216, by + 110, 0xF20B1020);
                 g.fill(bx, by, bx + 216, by + 2, PURPLE);
-                g.drawString(font, "TRAILS STYLE", bx + 10, by + 9, 0xFFFFFFFF, false);
-                g.drawString(font, TrailsSettings.displayName(), bx + 10, by + 30, 0xFFB88BFF, false);
-                g.drawString(font, "ЛКМ: сменить режим", bx + 10, by + 48, 0xFFE5E8F2, false);
-                g.drawString(font, "Цвет: " + TrailsSettings.colorName() + "  (ЛКМ)", bx + 10, by + 67, 0xFFFFB8C0, false);
-                g.drawString(font, "ПКМ: закрыть · 16 цветов", bx + 10, by + 87, MUTED, false);
-                g.drawString(font, "Полоска появляется при движении", bx + 10, by + 100, MUTED, false);
+                g.drawString(font, "GAZYAVA TRAIL", bx + 10, by + 9, 0xFFFFFFFF, false);
+                g.drawString(font, "GAZYAVA", bx + 10, by + 30, 0xFFB88BFF, false);
+                g.drawString(font, "Цвет букв: " + TrailsSettings.colorName() + "  (ЛКМ)", bx + 10, by + 52, 0xFFFFB8C0, false);
+                g.drawString(font, "16 цветов · ПКМ закрыть", bx + 10, by + 76, MUTED, false);
+                g.drawString(font, "Надпись появляется при ходьбе", bx + 10, by + 92, MUTED, false);
             } else {
             int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 105;
             g.fill(bx, by, bx + 216, by + 94, 0xF20B1020);
@@ -172,8 +171,7 @@ public final class GazyavaScreen extends Screen {
         if (settingsModule != null) {
             if (settingsModule.equals("Trails")) {
                 int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 120;
-                if (mx >= bx && mx <= bx + 216 && my >= by + 20 && my <= by + 60) { TrailsSettings.cycle(); return true; }
-                if (mx >= bx && mx <= bx + 216 && my >= by + 60 && my <= by + 80) { TrailsSettings.cycleColor(); return true; }
+                if (mx >= bx && mx <= bx + 216 && my >= by + 20 && my <= by + 70) { TrailsSettings.cycleColor(); return true; }
                 if (mx >= bx && mx <= bx + 216 && my >= by && my <= by + 110) return true;
             }
             int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 105;
