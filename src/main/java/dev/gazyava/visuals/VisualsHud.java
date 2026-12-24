@@ -116,13 +116,12 @@ public final class VisualsHud {
   }
  }
  private static void drawIsland(Minecraft mc,GuiGraphics g){
-  long now=System.currentTimeMillis();float wave=(float)(.5+.5*Math.sin(now/650.0));
-  int accent=0xFF000000|((int)(135+45*wave)<<16)|((int)(65+35*wave)<<8)|245;
+  int accent=0xFFB66CFF;
   int left=islandX<0?mc.getWindow().getGuiScaledWidth()-150:islandX,top=islandY<0?10:islandY,w=138,h=43;
-  int alpha=HudStyleSettings.opacity("HUDIsland");g.fill(left-1,top-1,left+w+1,top+h+1,(alpha*85/100<<24)|0x3D8BFF);g.fill(left,top,left+w,top+h,(alpha*217/100<<24)|0x0C1220);g.fill(left,top,left+3,top+h,(alpha*255/100<<24)|(accent&0xFFFFFF));
-  g.drawString(mc.font,"GAZYAVA VISUALS",left+8,top+5,0xFFFFFFFF,false);
-  g.drawString(mc.font,"FPS "+mc.getFps()+"  ·  "+(mc.getCurrentServer()!=null?"Online":"Singleplayer"),left+8,top+19,0xFFB7C0D4,false);
-  int bx=left+8,by=top+34,bw=w-16;g.fill(bx,by,bx+bw,by+2,0xFF30394B);g.fill(bx,by,bx+(int)(bw*(.4+.6*wave)),by+2,accent);
+  int alpha=HudStyleSettings.opacity("HUDIsland");g.fill(left-2,top-2,left+w+2,top+h+2,(alpha*200/100<<24)|0x090C14);g.fill(left-2,top-2,left+w+2,top-1,(alpha*255/100<<24)|0x9B4DFF);g.fill(left,top,left+3,top+h,(alpha*255/100<<24)|(accent&0xFFFFFF));
+  g.drawString(mc.font,"SESSION",left+8,top+5,0xFFB88BFF,false);
+  g.drawString(mc.font,"FPS "+mc.getFps()+"  ·  "+(mc.getCurrentServer()!=null?"ONLINE":"LOCAL"),left+8,top+19,0xFFF0ECF8,false);
+  int bx=left+8,by=top+34,bw=w-16;g.fill(bx,by,bx+bw,by+2,0xFF30394B);g.fill(bx,by,bx+(int)(bw*.72),by+2,accent);
  }
- private static void drawLine(GuiGraphics g,Minecraft mc,String module,String text,int x,int y){float scale=HudStyleSettings.scale(module)/100.0F;int opacity=HudStyleSettings.opacity(module);g.pose().pushMatrix();g.pose().translate((float)x,(float)y);g.pose().scale(scale,scale);int w=mc.font.width(text);g.fill(-4,-3,w+5,11,(opacity*168/100<<24)|0x0B1020);g.fill(-4,-3,-2,11,(opacity*255/100<<24)|0x9B4DFF);g.drawString(mc.font,text,0,0,0xFFF4F6FF,false);g.pose().popMatrix();}
+ private static void drawLine(GuiGraphics g,Minecraft mc,String module,String text,int x,int y){float scale=HudStyleSettings.scale(module)/100.0F;int opacity=HudStyleSettings.opacity(module);g.pose().pushMatrix();g.pose().translate((float)x,(float)y);g.pose().scale(scale,scale);int w=mc.font.width(text);g.fill(-5,-4,w+7,13,(opacity*205/100<<24)|0x090C14);g.fill(-5,-4,-3,13,(opacity*255/100<<24)|0x9B4DFF);g.drawString(mc.font,text,2,-1,(opacity*255/100<<24)|0xFFF4F1FA,false);g.pose().popMatrix();}
 }
