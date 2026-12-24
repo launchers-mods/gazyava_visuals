@@ -85,11 +85,11 @@ public final class VisualsHud {
    g.drawString(mc.font,"Перетаскивай HUD мышью · отпусти для фиксации",8,mc.getWindow().getGuiScaledHeight()-14,0xFFBFC6D8,false);
   }
  }
- private static void drawKeystrokes(Minecraft mc,GuiGraphics g,int x,int y){long w=GLFW.glfwGetCurrentContext();int[] keys={GLFW.GLFW_KEY_W,GLFW.GLFW_KEY_A,GLFW.GLFW_KEY_S,GLFW.GLFW_KEY_D};String[] labels={"W","A","S","D"};for(int i=0;i<4;i++){int px=x+(i==0?18:(i==1?0:i==2?18:36)),py=y+(i==0?0:18);boolean down=GLFW.glfwGetKey(w,keys[i])==GLFW.GLFW_PRESS;g.fill(px,py,px+16,py+16,down?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,labels[i],px+8,py+4,0xFFFFFFFF);}int by=y+38;boolean space=GLFW.glfwGetKey(w,GLFW.GLFW_KEY_SPACE)==GLFW.GLFW_PRESS;g.fill(x,by,x+54,by+13,space?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"SPACE",x+27,by+3,0xFFFFFFFF);g.fill(x+60,by,x+96,by+13,lastLeft?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"LMB",x+78,by+3,0xFFFFFFFF);g.fill(x+100,by,x+136,by+13,lastRight?0xFF9B4DFF:0xCC151B2A);g.drawCenteredString(mc.font,"RMB",x+118,by+3,0xFFFFFFFF);}
+ private static void drawKeystrokes(Minecraft mc,GuiGraphics g,int x,int y){long w=GLFW.glfwGetCurrentContext();int[] keys={GLFW.GLFW_KEY_W,GLFW.GLFW_KEY_A,GLFW.GLFW_KEY_S,GLFW.GLFW_KEY_D};String[] labels={"W","A","S","D"};for(int i=0;i<4;i++){int px=x+(i==0?18:(i==1?0:i==2?18:36)),py=y+(i==0?0:18);boolean down=GLFW.glfwGetKey(w,keys[i])==GLFW.GLFW_PRESS;g.fill(px,py,px+16,py+16,down?HudStyleSettings.argb(255):0xCC151B2A);g.drawCenteredString(mc.font,labels[i],px+8,py+4,0xFFFFFFFF);}int by=y+38;boolean space=GLFW.glfwGetKey(w,GLFW.GLFW_KEY_SPACE)==GLFW.GLFW_PRESS;g.fill(x,by,x+54,by+13,space?HudStyleSettings.argb(255):0xCC151B2A);g.drawCenteredString(mc.font,"SPACE",x+27,by+3,0xFFFFFFFF);g.fill(x+60,by,x+96,by+13,lastLeft?HudStyleSettings.argb(255):0xCC151B2A);g.drawCenteredString(mc.font,"LMB",x+78,by+3,0xFFFFFFFF);g.fill(x+100,by,x+136,by+13,lastRight?HudStyleSettings.argb(255):0xCC151B2A);g.drawCenteredString(mc.font,"RMB",x+118,by+3,0xFFFFFFFF);}
  private static void drawInventory(Minecraft mc,GuiGraphics g,int x,int y){g.fill(x-3,y-3,x+182,y+78,0xB90B1020);for(int row=0;row<4;row++)for(int col=0;col<9;col++){int index=row==3?col:9+row*9+col;ItemStack stack=mc.player.getInventory().getItem(index);int sx=x+col*20,sy=y+row*19;if(!stack.isEmpty()){g.renderItem(stack,sx,sy);g.renderItemDecorations(mc.font,stack,sx,sy);}}}
  private static void drawArmor(Minecraft mc,GuiGraphics g){
   int x=armorX,y=armorY<0?mc.getWindow().getGuiScaledHeight()+armorY:armorY,w=140,h=43;
-  g.fill(x-2,y-2,x+w,y+h,0xB90B1020);g.fill(x-2,y-2,x,y+h,0xFF9B4DFF);
+  g.fill(x-2,y-2,x+w,y+h,0xB90B1020);g.fill(x-2,y-2,x,y+h,HudStyleSettings.argb(255));
   EquipmentSlot[] slots={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};
   for(int i=0;i<4;i++){ItemStack stack=mc.player.getItemBySlot(slots[i]);int sx=x+5+i*34;
    if(!stack.isEmpty()){g.renderItem(stack,sx,y+1);g.renderItemDecorations(mc.font,stack,sx,y+1);}
@@ -103,9 +103,9 @@ public final class VisualsHud {
   int accent=0xFF000000|((int)(135+45*wave)<<16)|((int)(65+35*wave)<<8)|245;
   int left=islandX<0?mc.getWindow().getGuiScaledWidth()-150:islandX,top=islandY<0?10:islandY,w=138,h=43;
   g.fill(left-1,top-1,left+w+1,top+h+1,0x553D8BFF);g.fill(left,top,left+w,top+h,0xD90C1220);g.fill(left,top,left+3,top+h,accent);
-  g.drawString(mc.font,"Gazyava",left+8,top+5,0xFFFFFFFF,false);
+  g.drawString(mc.font,"GAZYAVA VISUALS",left+8,top+5,0xFFFFFFFF,false);
   g.drawString(mc.font,"FPS "+mc.getFps()+"  ·  "+(mc.getCurrentServer()!=null?"Online":"Singleplayer"),left+8,top+19,0xFFB7C0D4,false);
   int bx=left+8,by=top+34,bw=w-16;g.fill(bx,by,bx+bw,by+2,0xFF30394B);g.fill(bx,by,bx+(int)(bw*(.4+.6*wave)),by+2,accent);
  }
- private static void drawLine(GuiGraphics g,Minecraft mc,String text,int x,int y){int w=mc.font.width(text);g.fill(x-4,y-3,x+w+5,y+11,0xA80B1020);g.fill(x-4,y-3,x-2,y+11,0xFF9B4DFF);g.drawString(mc.font,text,x,y,0xFFF4F6FF,false);}
+ private static void drawLine(GuiGraphics g,Minecraft mc,String text,int x,int y){int w=mc.font.width(text);g.fill(x-4,y-3,x+w+5,y+11,HudStyleSettings.argb(168));g.fill(x-4,y-3,x-2,y+11,HudStyleSettings.argb(255));g.drawString(mc.font,text,x,y,0xFFF4F6FF,false);}
 }
