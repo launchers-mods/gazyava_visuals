@@ -49,7 +49,13 @@ public final class GazyavaScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float delta) {
-        g.fill(0, 0, width, height, 0xA9060A14);
+        g.fill(0, 0, width, height, 0xE9060812);
+        for (int i = 0; i < 7; i++) {
+            int bandY = (int)((System.currentTimeMillis() / 35 + i * 73) % Math.max(1, height));
+            g.fill(0, bandY, width, bandY + 1, 0x183F1B70);
+        }
+        g.fill(0, 0, width, 2, 0xAA7D35D8);
+        g.fill(0, height - 2, width, height, 0xAA7D35D8);
         long now = System.currentTimeMillis();
         float pulse = (float)(0.5 + 0.5 * Math.sin(now / 420.0));
         int glow = 0xFF000000 | ((int)(125 + 35 * pulse) << 16) | ((int)(55 + 35 * pulse) << 8) | 255;
@@ -58,16 +64,21 @@ public final class GazyavaScreen extends Screen {
         panelLeft = (width - panelWidth) / 2;
         panelTop = (height - panelHeight) / 2;
 
-        g.fill(panelLeft - 2, panelTop - 2, panelLeft + panelWidth + 2, panelTop + panelHeight + 2, 0x553F86FF);
+        g.fill(panelLeft - 4, panelTop - 4, panelLeft + panelWidth + 4, panelTop + panelHeight + 4, 0x263F1B70);
+        g.fill(panelLeft - 2, panelTop - 2, panelLeft + panelWidth + 2, panelTop + panelHeight + 2, glow);
         g.fill(panelLeft, panelTop, panelLeft + panelWidth, panelTop + panelHeight, PANEL);
+        g.fill(panelLeft, panelTop, panelLeft + panelWidth, panelTop + 2, 0xFF9B4DFF);
         g.fill(panelLeft, panelTop, panelLeft + 3, panelTop + panelHeight, glow);
 
-        g.drawString(font, "Gazyava Visuals", panelLeft + 16, panelTop + 10, 0xFFFFFFFF, false);
-        g.drawString(font, "v0.3.0  •  FABRIC 1.21.11", panelLeft + 16, panelTop + 23, MUTED, false);
+        g.drawString(font, "G A Z Y A V A   V I S U A L S", panelLeft + 16, panelTop + 9, 0xFFFFFFFF, false);
+        g.drawString(font, "CLIENT MENU  /  MINECRAFT 1.21.11", panelLeft + 16, panelTop + 23, 0xFFB7A1D8, false);
+        g.drawString(font, "RIGHT SHIFT  ·  CLOSE", panelLeft + panelWidth - 142, panelTop + 16, MUTED, false);
+        g.fill(panelLeft + 10, panelTop + 35, panelLeft + panelWidth - 10, panelTop + 36, 0x669B4DFF);
 
         int sideWidth = 126;
-        g.fill(panelLeft + 7, panelTop + 39, panelLeft + sideWidth, panelTop + panelHeight - 8, 0x66252A3A);
+        g.fill(panelLeft + 7, panelTop + 39, panelLeft + sideWidth, panelTop + panelHeight - 8, 0x88303950);
         g.fill(panelLeft + 12, panelTop + 45, panelLeft + sideWidth - 8, panelTop + 64, 0xAA111827);
+        g.fill(panelLeft + sideWidth, panelTop + 42, panelLeft + sideWidth + 1, panelTop + panelHeight - 12, 0x559B4DFF);
         g.drawString(font, "⌕  МОДУЛИ", panelLeft + 18, panelTop + 51, MUTED, false);
         g.drawString(font, "РАЗДЕЛЫ", panelLeft + 16, panelTop + 72, 0xFF737C91, false);
         for (int i = 0; i < CATEGORIES.length; i++) {
@@ -101,7 +112,9 @@ public final class GazyavaScreen extends Screen {
             f.enabled = ModuleManager.isEnabled(f.name);
             int x = contentX + col * (cardWidth + cardGap);
             int y = contentY + row * (cardHeight + rowGap);
-            g.fill(x, y, x + cardWidth, y + cardHeight, CARD);
+            g.fill(x - 1, y - 1, x + cardWidth + 1, y + cardHeight + 1, f.enabled ? 0x669B4DFF : 0x333C4558);
+            g.fill(x, y, x + cardWidth, y + cardHeight, f.enabled ? 0xD51B1728 : CARD);
+            g.fill(x, y, x + 2, y + cardHeight, f.enabled ? 0xFFB66CFF : 0xFF4A5264);
             g.drawString(font, f.name, x + 7, y + 7, 0xFFF3F4FA, false);
             g.drawString(font, f.name.equals("FullBright") ? "Яркость " + FullBrightSettings.getIntensity() + "% · ПКМ" : f.description, x + 7, y + 22, MUTED, false);
             String bindLabel = BindManager.isWaiting() && BindManager.waitingFor().equals(f.name) ? "Нажми клавишу..." : "BIND: " + BindManager.keyName(BindManager.get(f.name));
@@ -119,11 +132,10 @@ public final class GazyavaScreen extends Screen {
             g.drawString(font, "Прозрачность: " + HudStyleSettings.opacity(settingsModule) + "%   [-] [+]", bx + 10, by + 48, 0xFFE5E8F2, false);
             g.drawString(font, "ЛКМ слева/справа — уменьшить/увеличить", bx + 10, by + 70, MUTED, false);
         }
-        if (maxScroll > 0) {
-            g.drawString(font, "Колесо мыши — прокрутка", contentX, panelTop + panelHeight - 19, MUTED, false);
-        } else {
-            g.drawString(font, "ПКМ — настройки модуля · СКМ — бинд · Right Shift — закрыть", panelLeft + 12, panelTop + panelHeight - 19, MUTED, false);
-        }
+        int enabledCount = (int)features.stream().filter(f -> ModuleManager.isEnabled(f.name)).count();
+        g.fill(contentX, panelTop + panelHeight - 27, panelLeft + panelWidth - 12, panelTop + panelHeight - 26, 0x669B4DFF);
+        g.drawString(font, "ACTIVE: " + enabledCount + " / " + features.size(), contentX, panelTop + panelHeight - 17, 0xFFB66CFF, false);
+        g.drawString(font, "ЛКМ ВКЛ/ВЫКЛ   ·   ПКМ НАСТРОЙКИ   ·   СКМ БИНД", contentX + 104, panelTop + panelHeight - 17, MUTED, false);
     }
 
     @Override
