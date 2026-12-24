@@ -106,7 +106,7 @@ public final class VisualsHud {
  private static void drawInventory(Minecraft mc,GuiGraphics g,int x,int y){g.fill(x-3,y-3,x+182,y+78,0xB90B1020);for(int row=0;row<4;row++)for(int col=0;col<9;col++){int index=row==3?col:9+row*9+col;ItemStack stack=mc.player.getInventory().getItem(index);int sx=x+col*20,sy=y+row*19;if(!stack.isEmpty()){g.renderItem(stack,sx,sy);g.renderItemDecorations(mc.font,stack,sx,sy);}}}
  private static void drawArmor(Minecraft mc,GuiGraphics g){
   int x=armorX,y=armorY<0?mc.getWindow().getGuiScaledHeight()+armorY:armorY,w=140,h=43;
-  g.fill(x-2,y-2,x+w,y+h,0xB90B1020);g.fill(x-2,y-2,x,y+h,HudStyleSettings.argb(255));
+  int alpha=HudStyleSettings.opacity("HUDArmor");g.fill(x-2,y-2,x+w,y+h,(alpha*185/100<<24)|0x0B1020);g.fill(x-2,y-2,x,y+h,(alpha*255/100<<24)|0x9B4DFF);
   EquipmentSlot[] slots={EquipmentSlot.HEAD,EquipmentSlot.CHEST,EquipmentSlot.LEGS,EquipmentSlot.FEET};
   for(int i=0;i<4;i++){ItemStack stack=mc.player.getItemBySlot(slots[i]);int sx=x+5+i*34;
    if(!stack.isEmpty()){g.renderItem(stack,sx,y+1);g.renderItemDecorations(mc.font,stack,sx,y+1);}
