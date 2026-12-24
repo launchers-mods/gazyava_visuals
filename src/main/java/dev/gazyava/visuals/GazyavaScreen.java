@@ -125,12 +125,23 @@ public final class GazyavaScreen extends Screen {
             g.fill(knob, y + 15, knob + 7, y + 24, 0xFFFFFFFF);
         }
         if (settingsModule != null) {
+            if (settingsModule.equals("Trails")) {
+                int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 112;
+                g.fill(bx, by, bx + 216, by + 102, 0xF20B1020);
+                g.fill(bx, by, bx + 216, by + 2, PURPLE);
+                g.drawString(font, "TRAILS STYLE", bx + 10, by + 9, 0xFFFFFFFF, false);
+                g.drawString(font, TrailsSettings.displayName(), bx + 10, by + 30, 0xFFB88BFF, false);
+                g.drawString(font, "ЛКМ: следующий стиль", bx + 10, by + 51, 0xFFE5E8F2, false);
+                g.drawString(font, "ПКМ: закрыть  ·  12 вариантов", bx + 10, by + 72, MUTED, false);
+                g.drawString(font, "Частицы появляются при движении", bx + 10, by + 86, MUTED, false);
+            } else {
             int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 105;
             g.fill(bx, by, bx + 216, by + 94, 0xF20B1020);
             g.drawString(font, "HUD: " + settingsModule, bx + 10, by + 9, 0xFFFFFFFF, false);
             g.drawString(font, "Размер: " + HudStyleSettings.scale(settingsModule) + "%   [-] [+]", bx + 10, by + 29, 0xFFE5E8F2, false);
             g.drawString(font, "Прозрачность: " + HudStyleSettings.opacity(settingsModule) + "%   [-] [+]", bx + 10, by + 48, 0xFFE5E8F2, false);
             g.drawString(font, "ЛКМ слева/справа — уменьшить/увеличить", bx + 10, by + 70, MUTED, false);
+            }
         }
         int enabledCount = (int)features.stream().filter(f -> ModuleManager.isEnabled(f.name)).count();
         g.fill(contentX, panelTop + panelHeight - 27, panelLeft + panelWidth - 12, panelTop + panelHeight - 26, 0x669B4DFF);
@@ -149,12 +160,17 @@ public final class GazyavaScreen extends Screen {
         if (click.button() == 1) {
             if (settingsModule != null) { settingsModule = null; return true; }
             Feature selected = featureAt(mx, my);
-            if (selected != null && (selected.category.equals("Interface") || selected.category.equals("Helper"))) { settingsModule = selected.name; return true; }
+            if (selected != null && (selected.category.equals("Interface") || selected.category.equals("Helper") || selected.name.equals("Trails"))) { settingsModule = selected.name; return true; }
             if (selected != null && selected.name.equals("FullBright")) { FullBrightSettings.cycle(); return true; }
             return super.mouseClicked(click, doubled);
         }
         if (click.button() != 0) return super.mouseClicked(click, doubled);
         if (settingsModule != null) {
+            if (settingsModule.equals("Trails")) {
+                int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 112;
+                if (mx >= bx && mx <= bx + 216 && my >= by + 20 && my <= by + 68) { TrailsSettings.cycle(); return true; }
+                if (mx >= bx && mx <= bx + 216 && my >= by && my <= by + 102) return true;
+            }
             int bx = panelLeft + panelWidth - 230, by = panelTop + panelHeight - 105;
             if (mx >= bx && mx <= bx + 216 && my >= by + 23 && my <= by + 42) { HudStyleSettings.changeScale(settingsModule, mx < bx + 108 ? -5 : 5); return true; }
             if (mx >= bx && mx <= bx + 216 && my >= by + 43 && my <= by + 62) { HudStyleSettings.changeOpacity(settingsModule, mx < bx + 108 ? -5 : 5); return true; }
