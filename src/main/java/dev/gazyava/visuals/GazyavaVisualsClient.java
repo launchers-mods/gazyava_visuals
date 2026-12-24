@@ -11,8 +11,6 @@ import java.util.Set;
 
 public final class GazyavaVisualsClient implements ClientModInitializer {
     private static KeyMapping openMenu;
-    private static boolean fullBrightWasEnabled;
-    private static double previousGamma = 0.0;
     private static final String[] MODULES = {"ChatTime","GPSArrow","HUDArmor","HUDCooldowns","HUDCoordinates","HUDEffects","HUDFriends","HUDInventory","HUDIsland","HUDKeyBinds","HUDKeyStrokes","HUDTarget","HUDTotems","FPSCounter","CPSCounter","Keystrokes","FullBright","Weather","SmoothButtons","SmoothChat","SmoothContainers"};
     private static final Set<String> heldBinds = new HashSet<>();
 
@@ -36,18 +34,6 @@ public final class GazyavaVisualsClient implements ClientModInitializer {
                     if (down && heldBinds.add(module)) ModuleManager.toggle(module);
                     if (!down) heldBinds.remove(module);
                 }
-            }
-            boolean fullBright = ModuleManager.isEnabled("FullBright");
-            if (fullBright && !fullBrightWasEnabled) {
-                previousGamma = client.options.gamma().get();
-                client.options.gamma().set(1000.0);
-                fullBrightWasEnabled = true;
-            } else if (!fullBright && fullBrightWasEnabled) {
-                client.options.gamma().set(previousGamma);
-                fullBrightWasEnabled = false;
-            }
-            if (fullBright && client.options.gamma().get() < 1000.0) {
-                client.options.gamma().set(1000.0);
             }
             while (openMenu.consumeClick()) {
                 if (client.screen == null) client.setScreen(new GazyavaScreen());
