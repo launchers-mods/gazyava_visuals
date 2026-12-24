@@ -12,7 +12,8 @@ public final class GazyavaVisualsClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        VisualsHud.register();\n        openMenu = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        VisualsHud.register();
+        openMenu = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.gazyava_visuals.open_menu",
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
                 KeyMapping.Category.register(Identifier.fromNamespaceAndPath("gazyava_visuals", "main"))
