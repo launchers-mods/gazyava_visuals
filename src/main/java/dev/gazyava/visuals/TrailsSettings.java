@@ -3,6 +3,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.PowerParticleOption;
+import net.minecraft.core.particles.DustParticleOptions;
 import java.util.prefs.Preferences;
 
 public final class TrailsSettings {
@@ -10,7 +11,7 @@ public final class TrailsSettings {
  private static final String[] NAMES={
   "End Rod","Enchant","Portal","Flame","Soul Fire","Hearts","Witch","Happy Villager","Critical","Cloud","Notes","Snow",
   "Purple Comet","Double Helix","Orbit","Footsteps","Magic Burst","Soul Comet","Sparkle Ring","Neon Drift",
-  "GAZYAVA","VISUALS","GG","Dragon Breath"
+  "GAZYAVA","VISUALS","GG","Dragon Breath","Red Trail"
  };
  private static final ParticleOptions[] PARTICLES={
   ParticleTypes.END_ROD,ParticleTypes.ENCHANT,ParticleTypes.PORTAL,ParticleTypes.FLAME,
@@ -18,7 +19,7 @@ public final class TrailsSettings {
   ParticleTypes.CRIT,ParticleTypes.CLOUD,ParticleTypes.NOTE,ParticleTypes.SNOWFLAKE,
   ParticleTypes.END_ROD,ParticleTypes.ENCHANT,ParticleTypes.PORTAL,ParticleTypes.CRIT,
   ParticleTypes.WITCH,ParticleTypes.SOUL_FIRE_FLAME,ParticleTypes.END_ROD,ParticleTypes.PORTAL,
-  ParticleTypes.HAPPY_VILLAGER,ParticleTypes.ENCHANT,ParticleTypes.NOTE,PowerParticleOption.create(ParticleTypes.DRAGON_BREATH,1.0F)
+  ParticleTypes.HAPPY_VILLAGER,ParticleTypes.ENCHANT,ParticleTypes.NOTE,PowerParticleOption.create(ParticleTypes.DRAGON_BREATH,1.0F),new DustParticleOptions(0.95F,0.04F,0.08F,1.0F)
  };
  private TrailsSettings(){}
  private static void spawnGazyavaText(Minecraft mc,double x,double y,double z){
