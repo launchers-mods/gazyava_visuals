@@ -7,9 +7,9 @@ public final class ModuleManager {
     private static final Map<String, Boolean> STATES = new ConcurrentHashMap<>();
 
     static {
-        String[] modules = {"ChatTime","GPSArrow","HUDArmor","HUDCooldowns","HUDCoordinates","HUDEffects","HUDFriends","HUDInventory","HUDIsland","HUDKeyBinds","HUDKeyStrokes","HUDTarget","HUDTotems","FPSCounter","CPSCounter","Keystrokes","FullBright","Weather","SmoothButtons","SmoothChat","SmoothContainers"};
+        String[] modules = {"HUDArmor","HUDCooldowns","HUDCoordinates","HUDEffects","HUDInventory","HUDIsland","HUDKeyBinds","HUDKeyStrokes","HUDTarget","HUDTotems","FPSCounter","CPSCounter","Keystrokes","FullBright","Weather"};
         for (String module : modules) STATES.put(module, false);
-        for (String module : new String[]{"HUDArmor","HUDCoordinates","HUDEffects","HUDIsland","HUDKeyBinds","FPSCounter","SmoothButtons","SmoothChat","SmoothContainers"}) STATES.put(module, true);
+        for (String module : new String[]{"HUDArmor","HUDCoordinates","HUDEffects","HUDIsland","HUDKeyBinds","FPSCounter"}) STATES.put(module, true);
     }
 
     private ModuleManager() {}
