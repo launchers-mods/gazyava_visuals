@@ -6,6 +6,7 @@
   "description": "A customizable client-side visual interface for Minecraft.",
   "authors": ["Gazyava"],
   "environment": "client",
+  "mixins": ["gazyava_visuals.mixins.json"],
   "entrypoints": {
     "client": ["dev.gazyava.visuals.GazyavaVisualsClient"]
   },
