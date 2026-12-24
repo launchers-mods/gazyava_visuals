@@ -7,7 +7,7 @@ import java.util.prefs.Preferences;
 
 public final class TrailsSettings {
  private static final Preferences PREFS=Preferences.userRoot().node("gazyava_visuals/trails");
- private static final String[] NAMES={"GAZYAVA","Red Trail"};
+ private static final String[] NAMES={"GAZYAVA"};
  private static final String[] COLOR_NAMES={"Red","Orange","Yellow","Lime","Green","Cyan","Light Blue","Blue","Purple","Magenta","Pink","White","Light Gray","Gray","Brown","Black"};
  private static final float[][] COLORS={
   {.95F,.04F,.08F},{1F,.38F,.03F},{1F,.85F,.05F},{.65F,1F,.05F},
@@ -23,13 +23,13 @@ public final class TrailsSettings {
  public static String colorName(){return COLOR_NAMES[colorIndex()];}
  public static void cycle(){PREFS.putInt("style",(style()+1)%NAMES.length);}
  public static void cycleColor(){PREFS.putInt("color",(colorIndex()+1)%COLORS.length);}
- public static long interval(){return style()==0?450L:20L;}
+ public static long interval(){return 450L;}
  private static ParticleOptions selectedParticle(){
   float[] c=COLORS[colorIndex()];
   int rgb=((int)(c[0]*255.0F)<<16)|((int)(c[1]*255.0F)<<8)|(int)(c[2]*255.0F);
   return new DustParticleOptions(rgb,1.0F);
  }
- private static void spawnGazyavaText(Minecraft mc,double x,double y,double z){
+ private static void spawnGazyavaText(Minecraft mc,double x,double y,double z,ParticleOptions particle){
   String[] glyphs={
    "01110/10000/10000/10111/10001/10001/01110",
    "00100/01010/10001/11111/10001/10001/10001",
@@ -47,18 +47,12 @@ public final class TrailsSettings {
     if(rows[row].charAt(col)=='1'){
      double px=startX+letter*(5*pixel+letterGap)+col*pixel;
      double pz=z+(row-3)*pixel;
-     mc.level.addParticle(ParticleTypes.END_ROD,px,y+.035,pz,0,0.008,0);
+     mc.level.addParticle(particle,px,y+.035,pz,0,0.008,0);
     }
    }
   }
  }
  public static void spawn(Minecraft mc,double x,double y,double z,double dx,double dy,double dz){
-  if(style()==0){spawnGazyavaText(mc,x,y,z);return;}
-  ParticleOptions particle=selectedParticle();
-  // Fill the segment between successive player positions for a continuous colored ribbon.
-  for(int i=0;i<=6;i++){
-   double t=i/6.0;
-   mc.level.addParticle(particle,x-dx*t,y+.035,z-dz*t,0,.002,0);
-  }
+  spawnGazyavaText(mc,x,y,z,selectedParticle());
  }
 }
