@@ -86,7 +86,7 @@ public final class VisualsHud {
   if(ModuleManager.isEnabled("HUDArmor")&&mx>=ax&&mx<=ax+140&&my>=ay&&my<=ay+44)return "armor";
   if(mx>=infoX&&mx<=infoX+220&&my>=infoY&&my<=infoY+60)return "info";
   int tx=targetX<0?w-160:targetX,ty=targetY<0?54:targetY;
-  if(ModuleManager.isEnabled("HUDTarget")&&lockedTarget!=null&&mx>=tx&&mx<=tx+158&&my>=ty&&my<=ty+60)return "target";
+  if(ModuleManager.isEnabled("HUDTarget")&&lockedTarget!=null&&mx>=tx&&mx<=tx+142&&my>=ty&&my<=ty+54)return "target";
   return "";
  }
  private static void render(Minecraft mc,GuiGraphics g){
@@ -151,18 +151,18 @@ public final class VisualsHud {
   float max=Math.max(1.0F,target.getMaxHealth()),health=Math.max(0.0F,Math.min(1.0F,target.getHealth()/max));
   int hpColor=health>.6F?0xFF55D98A:health>.3F?0xFFFFC857:0xFFFF5B6E;
   g.pose().pushMatrix();g.pose().translate(x,y);g.pose().scale(scale,scale);
-  int w=154,h=56;
+  int w=138,h=50;
   g.fill(-2,-2,w+2,h+2,0x553F1B70);
   g.fill(0,0,w,h,0xE90B1020);
   g.fill(0,0,w,2,0xFF9B4DFF);
   g.fill(0,0,3,h,0xFF9B4DFF);
-  g.drawString(mc.font,"TARGET",9,6,0xFFB88BFF,false);
+  g.drawString(mc.font,"TARGET",8,5,0xFFB88BFF,false);
   String extra=target.getArmorValue()+" ARM  ·  "+String.format(java.util.Locale.ROOT,"%.1fm",mc.player.distanceTo(target));
-  g.drawString(mc.font,extra,w-mc.font.width(extra)-8,6,0xFF9AA1B5,false);
-  String name=target.getName().getString();if(name.length()>17)name=name.substring(0,16)+"…";
-  g.drawString(mc.font,name,9,18,0xFFF7F2FF,false);
-  g.drawString(mc.font,String.format(java.util.Locale.ROOT,"%.1f / %.1f HP",target.getHealth(),max),9,31,hpColor,false);
-  int bx=9,by=44,bw=w-18;g.fill(bx,by,bx+bw,by+5,0xFF303747);g.fill(bx,by,bx+(int)(bw*health),by+5,hpColor);
+  g.drawString(mc.font,extra,w-mc.font.width(extra)-7,5,0xFF9AA1B5,false);
+  String name=target.getName().getString();if(name.length()>15)name=name.substring(0,14)+"…";
+  g.drawString(mc.font,name,8,16,0xFFF7F2FF,false);
+  g.drawString(mc.font,String.format(java.util.Locale.ROOT,"%.1f / %.1f HP",target.getHealth(),max),8,28,hpColor,false);
+  int bx=8,by=40,bw=w-16;g.fill(bx,by,bx+bw,by+5,0xFF303747);g.fill(bx,by,bx+(int)(bw*health),by+5,hpColor);
   g.pose().popMatrix();
  }
 
