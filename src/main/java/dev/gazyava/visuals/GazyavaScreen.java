@@ -63,8 +63,8 @@ public final class GazyavaScreen extends Screen {
         long now = System.currentTimeMillis();
         float pulse = (float)(0.5 + 0.5 * Math.sin(now / 420.0));
         int glow = 0xFF000000 | ((int)(125 + 35 * pulse) << 16) | ((int)(55 + 35 * pulse) << 8) | 255;
-        panelWidth = Math.min(560, Math.max(300, width - 24));
-        panelHeight = Math.min(430, Math.max(260, height - 24));
+        panelWidth = Math.min(520, Math.max(300, width - 20));
+        panelHeight = Math.min(360, Math.max(240, height - 20));
         panelLeft = (width - panelWidth) / 2;
         panelTop = (height - panelHeight) / 2;
 
@@ -79,7 +79,7 @@ public final class GazyavaScreen extends Screen {
         g.drawString(font, "RIGHT SHIFT  ·  CLOSE", panelLeft + panelWidth - 142, panelTop + 16, MUTED, false);
         g.fill(panelLeft + 10, panelTop + 35, panelLeft + panelWidth - 10, panelTop + 36, 0x669B4DFF);
 
-        int sideWidth = Math.min(126, Math.max(88, panelWidth / 4));
+        int sideWidth = Math.min(112, Math.max(82, panelWidth / 4));
         g.fill(panelLeft + 7, panelTop + 39, panelLeft + sideWidth, panelTop + panelHeight - 8, 0x88303950);
         g.fill(panelLeft + 12, panelTop + 45, panelLeft + sideWidth - 8, panelTop + 64, 0xAA111827);
         g.fill(panelLeft + sideWidth, panelTop + 42, panelLeft + sideWidth + 1, panelTop + panelHeight - 12, 0x559B4DFF);
@@ -102,8 +102,8 @@ public final class GazyavaScreen extends Screen {
         List<Feature> visible = features.stream().filter(f -> f.category.equals(selectedCategory)).toList();
         int cardGap = 5;
         int cardWidth = (contentWidth - cardGap) / 2;
-        int cardHeight = 38;
-        int rowGap = 7;
+        int cardHeight = 32;
+        int rowGap = 5;
         int rowsVisible = Math.max(1, (panelTop + panelHeight - 30 - contentY) / (cardHeight + rowGap));
         int maxScroll = Math.max(0, (int)Math.ceil(visible.size() / 2.0) - rowsVisible);
         scroll = Math.min(scroll, maxScroll);
@@ -119,14 +119,14 @@ public final class GazyavaScreen extends Screen {
             g.fill(x - 1, y - 1, x + cardWidth + 1, y + cardHeight + 1, f.enabled ? 0x669B4DFF : 0x333C4558);
             g.fill(x, y, x + cardWidth, y + cardHeight, f.enabled ? 0xD51B1728 : CARD);
             g.fill(x, y, x + 2, y + cardHeight, f.enabled ? 0xFFB66CFF : 0xFF4A5264);
-            g.drawString(font, f.name, x + 7, y + 7, 0xFFF3F4FA, false);
-            g.drawString(font, f.name.equals("FullBright") ? "Яркость " + FullBrightSettings.getIntensity() + "% · ПКМ" : f.description, x + 7, y + 22, MUTED, false);
+            g.drawString(font, f.name, x + 7, y + 5, 0xFFF3F4FA, false);
+            g.drawString(font, f.name.equals("FullBright") ? "Яркость " + FullBrightSettings.getIntensity() + "% · ПКМ" : f.description, x + 7, y + 18, MUTED, false);
             String bindLabel = BindManager.isWaiting() && BindManager.waitingFor().equals(f.name) ? "Нажми клавишу..." : "BIND: " + BindManager.keyName(BindManager.get(f.name));
-            g.drawString(font, bindLabel, x + 7, y + 31, 0xFF858DA0, false);
+            g.drawString(font, bindLabel, x + 7, y + 25, 0xFF858DA0, false);
             int sx = x + cardWidth - 21;
-            g.fill(sx, y + 14, sx + 18, y + 25, f.enabled ? PURPLE : 0xFF626879);
+            g.fill(sx, y + 11, sx + 18, y + 22, f.enabled ? PURPLE : 0xFF626879);
             int knob = f.enabled ? sx + 10 : sx + 2;
-            g.fill(knob, y + 15, knob + 7, y + 24, 0xFFFFFFFF);
+            g.fill(knob, y + 12, knob + 7, y + 21, 0xFFFFFFFF);
         }
         if (settingsModule != null) {
             if (settingsModule.equals("Trails")) {
@@ -150,7 +150,7 @@ public final class GazyavaScreen extends Screen {
         int enabledCount = (int)features.stream().filter(f -> ModuleManager.isEnabled(f.name)).count();
         g.fill(contentX, panelTop + panelHeight - 27, panelLeft + panelWidth - 12, panelTop + panelHeight - 26, 0x669B4DFF);
         g.drawString(font, "ACTIVE: " + enabledCount + " / " + features.size(), contentX, panelTop + panelHeight - 17, 0xFFB66CFF, false);
-        g.drawString(font, "ЛКМ ВКЛ/ВЫКЛ   ·   ПКМ НАСТРОЙКИ   ·   СКМ БИНД", contentX + 104, panelTop + panelHeight - 17, MUTED, false);
+        g.drawString(font, "ЛКМ ВКЛ   ·   ПКМ НАСТРОЙКИ   ·   СКМ БИНД", contentX + 104, panelTop + panelHeight - 17, MUTED, false);
     }
 
     @Override
@@ -193,7 +193,7 @@ public final class GazyavaScreen extends Screen {
         int contentX = panelLeft + sideWidth + 16;
         int contentY = panelTop + 48;
         int contentWidth = Math.max(120, panelWidth - sideWidth - 26);
-        int cardGap = 5, cardWidth = (contentWidth - cardGap) / 2, cardHeight = 38, rowGap = 7;
+        int cardGap = 5, cardWidth = (contentWidth - cardGap) / 2, cardHeight = 32, rowGap = 5;
         List<Feature> visible = features.stream().filter(f -> f.category.equals(selectedCategory)).toList();
         int rowsVisible = Math.max(1, (panelTop + panelHeight - 30 - contentY) / (cardHeight + rowGap));
         for (int i = 0; i < visible.size(); i++) {
@@ -238,7 +238,7 @@ public final class GazyavaScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
         int count = (int)Math.ceil(features.stream().filter(f -> f.category.equals(selectedCategory)).count() / 2.0);
-        int rowsVisible = Math.max(1, (panelTop + panelHeight - 22 - (panelTop + 48)) / 45);
+        int rowsVisible = Math.max(1, (panelTop + panelHeight - 30 - (panelTop + 48)) / 37);
         int max = Math.max(0, count - rowsVisible);
         scroll = Math.max(0, Math.min(max, scroll - (int)Math.signum(verticalAmount)));
         return true;
