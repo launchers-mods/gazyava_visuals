@@ -21,7 +21,7 @@ public final class VisualsHud {
  private static net.minecraft.world.entity.LivingEntity outlinedTarget;
  private static boolean targetWasGlowing;
  private static final Preferences POS=Preferences.userRoot().node("gazyava_visuals/hud_positions");
- private static int islandX=POS.getInt("islandX",-1),islandY=POS.getInt("islandY",-1),armorX=POS.getInt("armorX",10),armorY=POS.getInt("armorY",-58),infoX=POS.getInt("infoX",10),infoY=POS.getInt("infoY",10);
+ private static int islandX=POS.getInt("islandX",-1),islandY=POS.getInt("islandY",-1),armorX=POS.getInt("armorX",10),armorY=POS.getInt("armorY",-58),infoX=POS.getInt("infoX",10),infoY=POS.getInt("infoY",10),targetX=POS.getInt("targetX",-1),targetY=POS.getInt("targetY",-1);
  private static boolean dragging=false;
  private static String dragged="";
  private static double lastMouseX,lastMouseY;
@@ -65,13 +65,15 @@ public final class VisualsHud {
     case "island"->{if(islandX<0)islandX=mc.getWindow().getGuiScaledWidth()-150;if(islandY<0)islandY=10;islandX+=dx;islandY+=dy;}
     case "armor"->{armorX+=dx;armorY+=dy;}
     case "info"->{infoX+=dx;infoY+=dy;}
+    case "target"->{if(targetX<0)targetX=mc.getWindow().getGuiScaledWidth()-160;if(targetY<0)targetY=54;targetX+=dx;targetY+=dy;}
    }
   }
-  if(!down && dragging){POS.putInt("islandX",islandX);POS.putInt("islandY",islandY);POS.putInt("armorX",armorX);POS.putInt("armorY",armorY);POS.putInt("infoX",infoX);POS.putInt("infoY",infoY);dragging=false;}
+  if(!down && dragging){POS.putInt("islandX",islandX);POS.putInt("islandY",islandY);POS.putInt("armorX",armorX);POS.putInt("armorY",armorY);POS.putInt("infoX",infoX);POS.putInt("infoY",infoY);POS.putInt("targetX",targetX);POS.putInt("targetY",targetY);dragging=false;}
   int sw=mc.getWindow().getGuiScaledWidth(),sh=mc.getWindow().getGuiScaledHeight();
   if(islandX>=0)islandX=clamp(islandX,0,Math.max(0,sw-138)); if(islandY>=0)islandY=clamp(islandY,0,Math.max(0,sh-43));
   armorX=clamp(armorX,0,Math.max(0,sw-140)); if(armorY>=0)armorY=clamp(armorY,0,Math.max(0,sh-43));
   infoX=clamp(infoX,0,Math.max(0,sw-220)); infoY=clamp(infoY,0,Math.max(0,sh-60));
+  if(targetX>=0)targetX=clamp(targetX,0,Math.max(0,sw-158));if(targetY>=0)targetY=clamp(targetY,0,Math.max(0,sh-60));
   lastMouseX=mx;lastMouseY=my;wasDown=down;
  }
  private static void drawScaled(Minecraft mc,GuiGraphics g,String module,Runnable draw){float scale=HudStyleSettings.scale(module)/100.0F;g.pose().pushMatrix();g.pose().scale(scale,scale);draw.run();g.pose().popMatrix();}
@@ -83,6 +85,8 @@ public final class VisualsHud {
   int ax=armorX,ay=armorY<0?h+armorY:armorY;
   if(ModuleManager.isEnabled("HUDArmor")&&mx>=ax&&mx<=ax+140&&my>=ay&&my<=ay+44)return "armor";
   if(mx>=infoX&&mx<=infoX+220&&my>=infoY&&my<=infoY+60)return "info";
+  int tx=targetX<0?w-160:targetX,ty=targetY<0?54:targetY;
+  if(ModuleManager.isEnabled("HUDTarget")&&lockedTarget!=null&&mx>=tx&&mx<=tx+158&&my>=ty&&my<=ty+60)return "target";
   return "";
  }
  private static void render(Minecraft mc,GuiGraphics g){
@@ -141,18 +145,25 @@ public final class VisualsHud {
   if(outlinedTarget!=null){if(!targetWasGlowing)outlinedTarget.setGlowingTag(false);outlinedTarget=null;targetWasGlowing=false;}
  }
  private static void drawTargetCard(Minecraft mc,GuiGraphics g,net.minecraft.world.entity.LivingEntity target){
-  int sw=mc.getWindow().getGuiScaledWidth(),x=sw-174,y=42,w=164,h=62;
+  int sw=mc.getWindow().getGuiScaledWidth();
+  int x=targetX<0?sw-160:targetX,y=targetY<0?54:targetY;
+  float scale=HudStyleSettings.scale("HUDTarget")/100.0F;
   float max=Math.max(1.0F,target.getMaxHealth()),health=Math.max(0.0F,Math.min(1.0F,target.getHealth()/max));
   int hpColor=health>.6F?0xFF55D98A:health>.3F?0xFFFFC857:0xFFFF5B6E;
-  g.fill(x-2,y-2,x+w+2,y+h+2,0x665D2A91);g.fill(x,y,x+w,y+h,0xE90B1020);
-  g.fill(x,y,x+w,y+2,0xFF9B4DFF);g.fill(x,y,x+3,y+h,0xFF9B4DFF);
-  String name=target.getName().getString();if(name.length()>19)name=name.substring(0,18)+"…";
-  g.drawString(mc.font,"TARGET",x+10,y+7,0xFFB88BFF,false);
-  g.drawString(mc.font,name,x+10,y+20,0xFFF7F2FF,false);
-  g.drawString(mc.font,String.format(java.util.Locale.ROOT,"%.1f / %.1f HP",target.getHealth(),max),x+10,y+33,hpColor,false);
-  int bx=x+10,by=y+47,bw=w-20;g.fill(bx,by,bx+bw,by+5,0xFF303747);g.fill(bx,by,bx+(int)(bw*health),by+5,hpColor);
+  g.pose().pushMatrix();g.pose().translate(x,y);g.pose().scale(scale,scale);
+  int w=154,h=56;
+  g.fill(-2,-2,w+2,h+2,0x553F1B70);
+  g.fill(0,0,w,h,0xE90B1020);
+  g.fill(0,0,w,2,0xFF9B4DFF);
+  g.fill(0,0,3,h,0xFF9B4DFF);
+  g.drawString(mc.font,"TARGET",9,6,0xFFB88BFF,false);
   String extra=target.getArmorValue()+" ARM  ·  "+String.format(java.util.Locale.ROOT,"%.1fm",mc.player.distanceTo(target));
-  g.drawString(mc.font,extra,x+w-mc.font.width(extra)-9,y+7,0xFF9AA1B5,false);
+  g.drawString(mc.font,extra,w-mc.font.width(extra)-8,6,0xFF9AA1B5,false);
+  String name=target.getName().getString();if(name.length()>17)name=name.substring(0,16)+"…";
+  g.drawString(mc.font,name,9,18,0xFFF7F2FF,false);
+  g.drawString(mc.font,String.format(java.util.Locale.ROOT,"%.1f / %.1f HP",target.getHealth(),max),9,31,hpColor,false);
+  int bx=9,by=44,bw=w-18;g.fill(bx,by,bx+bw,by+5,0xFF303747);g.fill(bx,by,bx+(int)(bw*health),by+5,hpColor);
+  g.pose().popMatrix();
  }
 
  private static void drawStartup(Minecraft mc,GuiGraphics g){
