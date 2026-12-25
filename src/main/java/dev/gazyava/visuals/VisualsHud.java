@@ -132,7 +132,7 @@ public final class VisualsHud {
       && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity candidate
       && candidate!=mc.player && candidate.isAlive()) lockedTarget=candidate;
   if(lockedTarget!=null && (!lockedTarget.isAlive()||lockedTarget.isRemoved())) lockedTarget=null;
-  if(ModuleManager.isEnabled("TargetESP") && lockedTarget!=null){
+  if(ModuleManager.isEnabled("TargetESP") && lockedTarget!=null && mc.player.hasLineOfSight(lockedTarget)){
    if(outlinedTarget!=lockedTarget){clearOutline();outlinedTarget=lockedTarget;targetWasGlowing=outlinedTarget.hasGlowingTag();}
    if(!outlinedTarget.hasGlowingTag())outlinedTarget.setGlowingTag(true);
   }else clearOutline();
