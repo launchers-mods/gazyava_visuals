@@ -17,6 +17,9 @@ public final class VisualsHud {
  private static double trailX,trailY,trailZ;
  private static long trailAt;
  private static boolean trailPrimed;
+ private static net.minecraft.world.entity.LivingEntity lockedTarget;
+ private static net.minecraft.world.entity.LivingEntity outlinedTarget;
+ private static boolean targetWasGlowing;
  private static final Preferences POS=Preferences.userRoot().node("gazyava_visuals/hud_positions");
  private static int islandX=POS.getInt("islandX",-1),islandY=POS.getInt("islandY",-1),armorX=POS.getInt("armorX",10),armorY=POS.getInt("armorY",-58),infoX=POS.getInt("infoX",10),infoY=POS.getInt("infoY",10);
  private static boolean dragging=false;
@@ -32,6 +35,7 @@ public final class VisualsHud {
   if(mc.player==null||mc.getWindow()==null)return;
   if(!startupStarted){startupAt=System.currentTimeMillis();startupStarted=true;}
   long current=System.currentTimeMillis();
+  updateTarget(mc);
   if(ModuleManager.isEnabled("Trails")){
    double px=mc.player.getX(),py=mc.player.getY()+0.12,pz=mc.player.getZ();
    double dx=px-trailX,dy=py-trailY,dz=pz-trailZ;
@@ -96,7 +100,7 @@ public final class VisualsHud {
   if(ModuleManager.isEnabled("HUDKeyBinds")){for(String module:new String[]{"FullBright","HUDIsland","HUDArmor","HUDCoordinates","HUDEffects","FPSCounter","HUDKeyStrokes","HUDInventory","HUDTarget","HUDTotems","HUDCooldowns","CPSCounter","Weather","Trails","HUDCompass","HUDSpeed","HUDDirection"})if(ModuleManager.isEnabled(module)&&BindManager.get(module)!=0){drawLine(g,mc,"HUDKeyBinds",module+" ["+BindManager.keyName(BindManager.get(module))+"]",x,y);y+=14;}}
   if(ModuleManager.isEnabled("CPSCounter")){int cps=0;for(long t:clickTimes)if(System.currentTimeMillis()-t<1000)cps++;drawLine(g,mc,"CPSCounter","CPS  "+cps,x,y);y+=14;}
   if(ModuleManager.isEnabled("HUDInventory")){int drawX=x,drawY=y;drawScaled(mc,g,"HUDInventory",()->drawInventory(mc,g,drawX,drawY));y+=82;}
-  if(ModuleManager.isEnabled("HUDTarget") && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity target){drawLine(g,mc,"HUDTarget",target.getName().getString()+"  "+String.format("%.1f HP  ·  %d ARM",target.getHealth(),target.getArmorValue()),x,y);y+=14;}
+  if(ModuleManager.isEnabled("HUDTarget") && lockedTarget!=null){ drawScaled(mc,g,"HUDTarget",()->drawTargetCard(mc,g,lockedTarget)); }
   if(ModuleManager.isEnabled("Weather")){drawLine(g,mc,"Weather",mc.level.isRaining()?"Weather  Rain":"Weather  Clear",x,y);y+=14;}
   if(ModuleManager.isEnabled("HUDSpeed")){
    double speed=Math.sqrt(mc.player.getDeltaMovement().x*mc.player.getDeltaMovement().x+mc.player.getDeltaMovement().z*mc.player.getDeltaMovement().z)*20.0;
@@ -121,6 +125,36 @@ public final class VisualsHud {
   }
   drawStartup(mc,g);
  }
+
+ private static void updateTarget(Minecraft mc){
+  if(mc.level==null||mc.player==null){clearOutline();lockedTarget=null;return;}
+  if((ModuleManager.isEnabled("HUDTarget")||ModuleManager.isEnabled("TargetESP"))
+      && mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity candidate
+      && candidate!=mc.player && candidate.isAlive()) lockedTarget=candidate;
+  if(lockedTarget!=null && (!lockedTarget.isAlive()||lockedTarget.isRemoved())) lockedTarget=null;
+  if(ModuleManager.isEnabled("TargetESP") && lockedTarget!=null){
+   if(outlinedTarget!=lockedTarget){clearOutline();outlinedTarget=lockedTarget;targetWasGlowing=outlinedTarget.hasGlowingTag();}
+   if(!outlinedTarget.hasGlowingTag())outlinedTarget.setGlowingTag(true);
+  }else clearOutline();
+ }
+ private static void clearOutline(){
+  if(outlinedTarget!=null){if(!targetWasGlowing)outlinedTarget.setGlowingTag(false);outlinedTarget=null;targetWasGlowing=false;}
+ }
+ private static void drawTargetCard(Minecraft mc,GuiGraphics g,net.minecraft.world.entity.LivingEntity target){
+  int sw=mc.getWindow().getGuiScaledWidth(),x=sw-174,y=42,w=164,h=62;
+  float max=Math.max(1.0F,target.getMaxHealth()),health=Math.max(0.0F,Math.min(1.0F,target.getHealth()/max));
+  int hpColor=health>.6F?0xFF55D98A:health>.3F?0xFFFFC857:0xFFFF5B6E;
+  g.fill(x-2,y-2,x+w+2,y+h+2,0x665D2A91);g.fill(x,y,x+w,y+h,0xE90B1020);
+  g.fill(x,y,x+w,y+2,0xFF9B4DFF);g.fill(x,y,x+3,y+h,0xFF9B4DFF);
+  String name=target.getName().getString();if(name.length()>19)name=name.substring(0,18)+"…";
+  g.drawString(mc.font,"TARGET",x+10,y+7,0xFFB88BFF,false);
+  g.drawString(mc.font,name,x+10,y+20,0xFFF7F2FF,false);
+  g.drawString(mc.font,String.format(java.util.Locale.ROOT,"%.1f / %.1f HP",target.getHealth(),max),x+10,y+33,hpColor,false);
+  int bx=x+10,by=y+47,bw=w-20;g.fill(bx,by,bx+bw,by+5,0xFF303747);g.fill(bx,by,bx+(int)(bw*health),by+5,hpColor);
+  String extra=target.getArmorValue()+" ARM  ·  "+String.format(java.util.Locale.ROOT,"%.1fm",mc.player.distanceTo(target));
+  g.drawString(mc.font,extra,x+w-mc.font.width(extra)-9,y+7,0xFF9AA1B5,false);
+ }
+
  private static void drawStartup(Minecraft mc,GuiGraphics g){
   if(!startupStarted||startupFinished)return;
   long elapsed=System.currentTimeMillis()-startupAt;
