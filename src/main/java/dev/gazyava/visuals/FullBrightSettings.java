@@ -12,5 +12,5 @@ public final class FullBrightSettings {
         intensity = Math.max(0, Math.min(100, value));
         PREFS.putInt("fullbright_intensity", intensity);
     }
-    public static void cycle() { setIntensity(intensity >= 100 ? 25 : intensity + 25); }
+    public static void cycle() { setIntensity(intensity >= 100 ? 0 : intensity + 25); }
 }

@@ -11,7 +11,7 @@ import java.util.Set;
 
 public final class GazyavaVisualsClient implements ClientModInitializer {
     private static KeyMapping openMenu;
-    private static final String[] MODULES = {"HUDArmor","HUDCooldowns","HUDCoordinates","HUDEffects","HUDInventory","HUDIsland","HUDKeyBinds","HUDKeyStrokes","HUDTarget","HUDTotems","FPSCounter","CPSCounter","Keystrokes","FullBright","Weather"};
+    private static final String[] MODULES = {"HUDArmor","HUDCooldowns","HUDCoordinates","HUDEffects","HUDInventory","HUDIsland","HUDKeyBinds","HUDKeyStrokes","HUDTarget","TargetESP","HUDTotems","FPSCounter","CPSCounter","Keystrokes","FullBright","Weather","Trails","HUDCompass","HUDSpeed","HUDDirection"};
     private static final Set<String> heldBinds = new HashSet<>();
 
     @Override
@@ -24,6 +24,9 @@ public final class GazyavaVisualsClient implements ClientModInitializer {
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (client.getWindow() != null) {
+                client.getWindow().setTitle("Minecraft 1.21.11 | GAZYAVA VISUALS");
+            }
             VisualsHud.tick(client);
             if (client.player != null && client.getWindow() != null && client.screen == null) {
                 long window = GLFW.glfwGetCurrentContext();
