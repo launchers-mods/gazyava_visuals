@@ -32,7 +32,7 @@ public final class GazyavaScreen extends Screen {
         add("Interface", "HUDIsland", "Панель Gazyava и FPS", false);
         add("Interface", "HUDKeyBinds", "Активные бинды", false);
         add("Interface", "HUDKeyStrokes", "WASD, пробел и мышь", false);
-        add("Interface", "HUDTarget", "Здоровье и броня цели", false);
+        add("Interface", "HUDTarget", "Закреплённая карточка цели", false);
         add("Interface", "HUDTotems", "Количество тотемов", false);
         add("Helper", "FPSCounter", "Счётчик кадров", false);
         add("Helper", "CPSCounter", "Счётчик кликов", false);
@@ -43,6 +43,7 @@ public final class GazyavaScreen extends Screen {
         add("Visuals", "HUDCompass", "Компас и стороны света", false);
         add("Visuals", "HUDSpeed", "Скорость движения игрока", false);
         add("Visuals", "HUDDirection", "Направление взгляда", false);
+        add("Visuals", "TargetESP", "Обводка выбранной цели", false);
     }
 
     private void add(String category, String name, String description, boolean enabled) {
